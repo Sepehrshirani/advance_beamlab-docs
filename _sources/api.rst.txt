@@ -1,0 +1,156 @@
+API reference
+=============
+
+This page lists the public functions and classes. The entries are generated
+from the docstrings, which give the equation numbers used in the
+:doc:`mathematical background <background>`.
+
+.. currentmodule:: advance_beamlab
+
+MCMV beamformer
+---------------
+
+.. autosummary::
+   :toctree: generated/
+
+   make_mcmv
+   apply_mcmv
+   apply_mcmv_cov
+   MCMVBeamformer
+
+Source search (localisers and sequential search)
+------------------------------------------------
+
+.. autosummary::
+   :toctree: generated/
+
+   localizer_value
+   optimal_orientation
+   scan_mcmv
+   MCMVScanResult
+
+ReciPSIICOS covariance modification
+-----------------------------------
+
+.. autosummary::
+   :toctree: generated/
+
+   make_recipsiicos_cov
+   make_recipsiicos_lcmv
+   recipsiicos_rank_curve
+
+Connectivity (pairwise and augmented-pairwise MCMV)
+---------------------------------------------------
+
+.. autosummary::
+   :toctree: generated/
+
+   reconstruct_pairwise_mcmv
+   pairwise_mcmv_connectivity
+   augmented_pairwise_mcmv_connectivity
+   ar1_surrogate_significance
+
+ABMC (adaptive Bayesian beamformer with multiple constraints)
+-------------------------------------------------------------
+
+.. autosummary::
+   :toctree: generated/
+
+   sbl_covariance
+   make_abmc
+   make_abmc_dictionary
+   abmc_stability_curve
+   ABMCResult
+
+Head modelling (finite element, EEG)
+------------------------------------
+
+MNE-Python computes forward solutions with the boundary element method. These
+functions provide a finite element alternative for EEG. They load the
+precomputed New York Head lead field as an ordinary :class:`mne.Forward`, which
+the beamformers in this package and in :mod:`mne.beamformer` accept without
+change. The model is downloaded when first used and is not shipped with this
+package, because it is a 678 MB file.
+
+.. autosummary::
+   :toctree: generated/
+
+   fetch_ny_head
+   read_ny_head_forward
+   ny_head_montage
+   make_ny_head_info
+   ny_head_scalp
+   ny_head_plot_indices
+   ny_head_picks
+
+Normalised power images (pseudo-Z, pseudo-T, pseudo-F)
+------------------------------------------------------
+
+The raw output power of a beamformer cannot be compared between locations,
+because it grows with depth, with the noise gain of the filter and with the
+content of the covariance. :func:`power_image` applies the usual normalisations:
+pseudo-Z relative to the noise floor, the
+differential pseudo-T relative to a control window, and the ratio pseudo-F for
+multiplicative changes. They can be applied to the filters of any method in this
+package, because the power is computed through the public apply function of each
+method and not from its stored weights.
+
+.. autosummary::
+   :toctree: generated/
+
+   power_image
+
+Covariance rank from the eigenspectrum
+--------------------------------------
+
+Every method in this package inverts a covariance, and each gives poor results
+if the covariance is rank deficient and the inverse does not account for it.
+When the processing history of the data is known, use :func:`mne.compute_rank`,
+which reads the rank from the recorded processing steps. The functions below are
+for data whose history is not recorded, such as data from another group or from
+a pipeline that does not log its steps, and for checking a recorded rank against
+the eigenvalue spectrum.
+
+.. autosummary::
+   :toctree: generated/
+
+   estimate_rank
+   rank_spectrum
+
+Permutation significance for beamformer images
+----------------------------------------------
+
+Parametric tests are poorly suited to beamformer images. Their values are
+ratios of quadratic forms, and their spatial smoothness is neither uniform nor
+known in advance, because the resolution of the filter varies with depth,
+geometry and source strength. :func:`permutation_image_test` compares an image
+with the distribution obtained from relabellings of the same data and corrects
+across the image with the maximum statistic. This controls the family-wise
+error rate without an assumption about the smoothness.
+
+.. autosummary::
+   :toctree: generated/
+
+   permutation_image_test
+
+Measuring the constraint (simulated scenes and real recordings)
+---------------------------------------------------------------
+
+The methods in this package differ from an ordinary LCMV in their constraint.
+:func:`constraint_demo` measures the gain of each filter at each source by
+passing each source through the filter, and does not read it from the weights,
+so the four methods can be compared directly. :func:`evoked_demo` does the same
+for a recording and reports only quantities that need no ground truth.
+:func:`resolve_template` builds the waveform for ABMC from the name of a
+frequency band, as an alternative to passing an array.
+
+.. autosummary::
+   :toctree: generated/
+
+   constraint_demo
+   constraint_explorer
+   ConstraintDemo
+   evoked_demo
+   evoked_sources
+   EvokedDemo
+   resolve_template

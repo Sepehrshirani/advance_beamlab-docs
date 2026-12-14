@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Parameter tuning &#8212; Advance Beam Lab 0.1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0f6922ae" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tuning';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API reference" href="api.html" />
+    <link rel="prev" title="Mathematical background" href="background.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Advance Beam Lab 0.1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="background.html">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="background.html">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Parameter tuning</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="parameter-tuning">
+<h1>Parameter tuning<a class="headerlink" href="#parameter-tuning" title="Link to this heading">#</a></h1>
+<section id="make-mcmv-scan-mcmv">
+<span id="make_mcmv--scan_mcmv"></span><h2><code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code> / <code class="docutils literal notranslate"><span class="pre">scan_mcmv</span></code><a class="headerlink" href="#make-mcmv-scan-mcmv" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+<th class="head"><p>Effect of changing it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sources</span></code> (make_mcmv)</p></td>
+<td><p>Grid locations constrained together</p></td>
+<td><p>More sources place more nulls and separate correlated sources better, but the constraints use more of the data rank. Too many make the problem ill-conditioned.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orientations</span></code></p></td>
+<td><p>Source orientations for a free-orientation forward</p></td>
+<td><p>If omitted, estimate them from the data with <code class="docutils literal notranslate"><span class="pre">scan_mcmv</span></code> or <code class="docutils literal notranslate"><span class="pre">optimal_orientation</span></code>. Wrong hand-set orientations reduce the SNR sharply.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_sources</span></code> (scan_mcmv)</p></td>
+<td><p>Beamformer order reached by the search</p></td>
+<td><p>Increase it until <code class="docutils literal notranslate"><span class="pre">pseudo_z</span></code> falls to its baseline. Sources added after the real ones are at noise level.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">localizer</span></code> (scan_mcmv)</p></td>
+<td><p>Scanning statistic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mai</span></code> gives stable, broad peaks, <code class="docutils literal notranslate"><span class="pre">mpz</span></code> sharper but noisier ones, and <code class="docutils literal notranslate"><span class="pre">mer</span></code> or <code class="docutils literal notranslate"><span class="pre">rmer</span></code> target phase-locked (evoked) activity and need <code class="docutils literal notranslate"><span class="pre">evoked_cov</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">noise_cov</span></code></p></td>
+<td><p>Whitening model</p></td>
+<td><p>A measured <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code> is needed for mixed sensor types and for a meaningful <code class="docutils literal notranslate"><span class="pre">unit-noise-gain</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses an ad-hoc per-type model, which is adequate for a single sensor type.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reg</span></code></p></td>
+<td><p>Diagonal loading of the whitened covariance, as a fraction of its mean eigenvalue</p></td>
+<td><p>A larger <code class="docutils literal notranslate"><span class="pre">reg</span></code> gives a more stable inverse and smoother maps, with lower resolution and slightly biased amplitudes. <code class="docutils literal notranslate"><span class="pre">reg=0</span></code> is the exact but unstable inverse. The default is <code class="docutils literal notranslate"><span class="pre">0.05</span></code>, as in <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weight_norm</span></code></p></td>
+<td><p>Output scaling</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unit-gain</span></code> keeps physical amplitude. <code class="docutils literal notranslate"><span class="pre">array-gain</span></code> gives amplitudes in units of the noise (the norm is that of the whitened lead field) but removes the depth bias of unit gain. <code class="docutils literal notranslate"><span class="pre">unit-noise-gain</span></code> equalises the noise floor, which gives better maps but no amplitude.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rank</span></code></p></td>
+<td><p>Numerical rank of the whitener and of the covariance inverse</p></td>
+<td><p>Leave it at <code class="docutils literal notranslate"><span class="pre">None</span></code> after SSP, ICA or SSS, which make the data rank-deficient, and it is detected for each sensor type. To set it, pass a dict per sensor type such as <code class="docutils literal notranslate"><span class="pre">{'meg':</span> <span class="pre">60}</span></code>. A single integer raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, because the rank is resolved per sensor type. <code class="docutils literal notranslate"><span class="pre">'full'</span></code> assumes full rank and overfits the noise if the data are not full rank.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="make-recipsiicos-cov-make-recipsiicos-lcmv">
+<span id="make_recipsiicos_cov--make_recipsiicos_lcmv"></span><h2><code class="docutils literal notranslate"><span class="pre">make_recipsiicos_cov</span></code> / <code class="docutils literal notranslate"><span class="pre">make_recipsiicos_lcmv</span></code><a class="headerlink" href="#make-recipsiicos-cov-make-recipsiicos-lcmv" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+<th class="head"><p>Effect of changing it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rank</span></code> (the projection rank <span class="math notranslate nohighlight">\(K\)</span>)</p></td>
+<td><p>Size of the retained power subspace (<code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code>) or of the removed correlation subspace (<code class="docutils literal notranslate"><span class="pre">whitened</span></code>), in the <span class="math notranslate nohighlight">\(q^2\)</span>-dimensional virtual-sensor space</p></td>
+<td><p>The parameter with the largest effect. It acts in opposite directions in the two methods, because <span class="math notranslate nohighlight">\(K\)</span> counts what is kept in one and what is removed in the other. In <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code>, a small <span class="math notranslate nohighlight">\(K\)</span> keeps too little of the power subspace and removes real power (oversmoothing and lost sources), and a large <span class="math notranslate nohighlight">\(K\)</span> lets the correlation back in so that cancellation returns. In <code class="docutils literal notranslate"><span class="pre">whitened</span></code> it is the reverse. A small <span class="math notranslate nohighlight">\(K\)</span> removes too little of the correlation subspace and cancellation returns, and a large <span class="math notranslate nohighlight">\(K\)</span> removes source power as well. Use <code class="docutils literal notranslate"><span class="pre">recipsiicos_rank_curve</span></code> (with <code class="docutils literal notranslate"><span class="pre">return_optimal=True</span></code> for the 45° rank <span class="math notranslate nohighlight">\(K^*\)</span>) and choose <span class="math notranslate nohighlight">\(K\)</span> close to that point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>Projector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> (projection onto the power subspace) is simpler. <code class="docutils literal notranslate"><span class="pre">whitened</span></code> (projection away from the correlation subspace in the power-whitened space) preserves source power better and is usually the better choice for real data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pct_var</span></code> / <code class="docutils literal notranslate"><span class="pre">n_virtual</span></code></p></td>
+<td><p>Number of virtual sensors <span class="math notranslate nohighlight">\(q\)</span></p></td>
+<td><p>The fraction of whitened lead field variance kept (default 0.99), or an explicit number. Fewer virtual sensors give a smaller, faster <span class="math notranslate nohighlight">\(M^2\)</span> space but a coarser separation of the subspaces. With too few, the power subspace fills the space and the projector has nothing to remove. This parameter also sets the memory. At the peak of the <code class="docutils literal notranslate"><span class="pre">whitened</span></code> build about nine <span class="math notranslate nohighlight">\(q^2\times q^2\)</span> operators are held at once, so plan for <span class="math notranslate nohighlight">\(9\times 8q^4\)</span> bytes. The <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> build peaks nearer <span class="math notranslate nohighlight">\(1.5\times 8q^4\)</span> (Section 10).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">noise_cov</span></code></p></td>
+<td><p>Whitening model</p></td>
+<td><p>Whitens per sensor type and is needed for mixed sensor types. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses an ad-hoc per-type model, which for a single type is a global scaling and leaves the projector subspaces unchanged.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">whitener_rank</span></code></p></td>
+<td><p>Numerical rank of the whitener</p></td>
+<td><p>Leave it at <code class="docutils literal notranslate"><span class="pre">None</span></code> after SSP, ICA or SSS, and it is detected for each sensor type. To set it, pass a dict per sensor type such as <code class="docutils literal notranslate"><span class="pre">{'meg':</span> <span class="pre">60}</span></code>. As for <code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code>, a single integer raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. <code class="docutils literal notranslate"><span class="pre">'full'</span></code> assumes full rank.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reg</span></code></p></td>
+<td><p>Tikhonov loading of the working-space LCMV inverse (and the whitening ridge for <code class="docutils literal notranslate"><span class="pre">whitened</span></code>)</p></td>
+<td><p>The same trade-off between stability and resolution as <code class="docutils literal notranslate"><span class="pre">reg</span></code> in MCMV. The default is <code class="docutils literal notranslate"><span class="pre">0.05</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pick_ori</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">reduce_rank</span></code>, <code class="docutils literal notranslate"><span class="pre">inversion</span></code></p></td>
+<td><p>Orientation and normalisation of the working-space LCMV</p></td>
+<td><p>These use MNE’s own filter computation and behave as in <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code>, including <code class="docutils literal notranslate"><span class="pre">reduce_rank</span></code>. Free-orientation MEG on a spherical model needs <code class="docutils literal notranslate"><span class="pre">reduce_rank=True</span></code>, because the radial component is then exactly silent and the lead field has rank 2. On a realistic BEM the lead field is only close to rank-deficient. On the <code class="docutils literal notranslate"><span class="pre">sample</span></code> oct-6 free-orientation forward both <code class="docutils literal notranslate"><span class="pre">pick_ori=None</span></code> and <code class="docutils literal notranslate"><span class="pre">pick_ori='max-power'</span></code> run with <code class="docutils literal notranslate"><span class="pre">reduce_rank=False</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A ReciPSIICOS warning about the energy in negative eigenvalues is not a reason to
+change <code class="docutils literal notranslate"><span class="pre">rank</span></code> first. That fraction depends mainly on the data covariance. At a
+fixed forward and a fixed rank it has been measured at 0.5% on a real baseline
+covariance and up to 22% on a simulated covariance at 50:1 SNR with correlated
+sources, falling to 0% as the sensor noise was raised. Large values are therefore
+expected in the conditions the method was designed for. The warning is a
+diagnostic. Compare the source estimate with that of a plain LCMV and check
+whether the two differ in a way that matters for the analysis. A lower <code class="docutils literal notranslate"><span class="pre">rank</span></code> is
+not reliably better. To change it, look at the trade-off between power and
+correlation in <code class="docutils literal notranslate"><span class="pre">recipsiicos_rank_curve</span></code>.</p>
+</section>
+<section id="pairwise-mcmv-connectivity-augmented-pairwise-mcmv-connectivity">
+<span id="pairwise_mcmv_connectivity--augmented_pairwise_mcmv_connectivity"></span><h2><code class="docutils literal notranslate"><span class="pre">pairwise_mcmv_connectivity</span></code> / <code class="docutils literal notranslate"><span class="pre">augmented_pairwise_mcmv_connectivity</span></code><a class="headerlink" href="#pairwise-mcmv-connectivity-augmented-pairwise-mcmv-connectivity" title="Link to this heading">#</a></h2>
+<p>The reconstruction parameters (<code class="docutils literal notranslate"><span class="pre">reg</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code>, <code class="docutils literal notranslate"><span class="pre">rank</span></code> and
+<code class="docutils literal notranslate"><span class="pre">orientations</span></code>) are passed to <code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code> and behave as in the MCMV table above.
+The connectivity parameters are listed below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+<th class="head"><p>Effect of changing it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>Connectivity measure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'envelope'</span></code> (signed amplitude-envelope correlation) for resting-state coupling, and <code class="docutils literal notranslate"><span class="pre">'coh'</span></code>, <code class="docutils literal notranslate"><span class="pre">'plv'</span></code>, <code class="docutils literal notranslate"><span class="pre">'imcoh'</span></code> and the other spectral measures for task analyses. The spectral measures need <code class="docutils literal notranslate"><span class="pre">sfreq</span></code>, <code class="docutils literal notranslate"><span class="pre">fmin</span></code> and <code class="docutils literal notranslate"><span class="pre">fmax</span></code>. <code class="docutils literal notranslate"><span class="pre">'cohy'</span></code> is refused, because coherency is complex and the returned matrix is real. Use <code class="docutils literal notranslate"><span class="pre">'coh'</span></code> (magnitude) or <code class="docutils literal notranslate"><span class="pre">'imcoh'</span></code> (imaginary part) instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code> (APW)</p></td>
+<td><p>Search radius for neighbours</p></td>
+<td><p>The default is 0.04 m (4 cm), from the resolution of about 2 cm given in the paper. A larger radius admits more candidate neighbours, which raises the order and suppresses more indirect leakage at a cost in SNR. A smaller radius admits fewer.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_neighbours</span></code> (APW)</p></td>
+<td><p>Neighbours added for each source of the pair</p></td>
+<td><p>The default of 2 limits the beamformer order to 2 + 2·<code class="docutils literal notranslate"><span class="pre">max_neighbours</span></code> = 6. A larger value suppresses more indirect leakage but lowers the SNR, since an <span class="math notranslate nohighlight">\(n\)</span>-source filter uses <span class="math notranslate nohighlight">\(n\)</span> degrees of freedom (Section 11). Keep the total order at about 8 or less.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orthogonalize</span></code></p></td>
+<td><p>Leakage orthogonalisation of the envelopes</p></td>
+<td><p>The default is <code class="docutils literal notranslate"><span class="pre">False</span></code> (plain correlation). The only other value accepted is the string <code class="docutils literal notranslate"><span class="pre">'pairwise'</span></code>. <code class="docutils literal notranslate"><span class="pre">True</span></code> raises an error, because pairwise orthogonalisation is the only one implemented and it is a different estimator from symmetric (multivariate) orthogonalisation. MCMV already removes leakage, so <code class="docutils literal notranslate"><span class="pre">'pairwise'</span></code> is provided as the baseline for comparison, and it removes zero-lag coupling that is real.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">absolute</span></code></p></td>
+<td><p>Sign of the envelope correlation</p></td>
+<td><p>The default is <code class="docutils literal notranslate"><span class="pre">False</span></code> (signed Pearson correlation of the envelopes, as in the paper). <code class="docutils literal notranslate"><span class="pre">True</span></code> returns the magnitude. It applies with both <code class="docutils literal notranslate"><span class="pre">orthogonalize</span></code> settings, unlike <code class="docutils literal notranslate"><span class="pre">mne_connectivity.envelope_correlation</span></code>, which ignores it unless <code class="docutils literal notranslate"><span class="pre">orthogonalize='pairwise'</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">envelope_lowpass</span></code></p></td>
+<td><p>Low-pass of the envelope before correlation (Section 11)</p></td>
+<td><p>The default is <code class="docutils literal notranslate"><span class="pre">0.5</span></code> Hz, as in the paper. <code class="docutils literal notranslate"><span class="pre">None</span></code> correlates the unsmoothed envelopes (as <code class="docutils literal notranslate"><span class="pre">envelope_correlation</span></code> does) and makes the AR(1) test anticonservative. It needs <code class="docutils literal notranslate"><span class="pre">sfreq</span></code>, which defaults to <code class="docutils literal notranslate"><span class="pre">info['sfreq']</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">envelope_resample</span></code></p></td>
+<td><p>Downsampling of the envelope before correlation</p></td>
+<td><p>The default is <code class="docutils literal notranslate"><span class="pre">None</span></code>. A target rate in Hz reproduces the “downsampled envelope correlations” of the paper. It changes the computation time and not the expected value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fmin</span></code>, <code class="docutils literal notranslate"><span class="pre">fmax</span></code>, <code class="docutils literal notranslate"><span class="pre">mt_bandwidth</span></code></p></td>
+<td><p>Frequency band and multitaper smoothing (spectral measures)</p></td>
+<td><p>These set the band for <code class="docutils literal notranslate"><span class="pre">coh</span></code>, <code class="docutils literal notranslate"><span class="pre">plv</span></code> and the other spectral measures. The paper uses 2 Hz multitaper smoothing in its task analyses. For resting-state envelope analyses, band-pass filter the data and the covariance to the analysis band instead (Section 11).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">ar1_surrogate_significance</span></code>, <code class="docutils literal notranslate"><span class="pre">n_surrogates</span></code> (default 200) sets the balance
+between the precision of the null estimate and the run time, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code>
+(default 0.05) is the FDR level. Pass the same <code class="docutils literal notranslate"><span class="pre">orthogonalize</span></code>, <code class="docutils literal notranslate"><span class="pre">absolute</span></code>,
+<code class="docutils literal notranslate"><span class="pre">envelope_lowpass</span></code> and <code class="docutils literal notranslate"><span class="pre">envelope_resample</span></code> as for the matrix under test, and its
+<code class="docutils literal notranslate"><span class="pre">sfreq</span></code>. The null is calibrated for <code class="docutils literal notranslate"><span class="pre">method='envelope'</span></code>, the measure the paper
+uses. For the spectral measures it is anticonservative. Under a complete null
+the uncorrected rejection rate per edge at <code class="docutils literal notranslate"><span class="pre">alpha=0.05</span></code> was 0.168 (coh), 0.114
+(imcoh), 0.100 (plv), 0.098 (wpli) and 0.077 (ppc), between 1.5 and 3.4 times the
+nominal rate, and some of these edges survived the Benjamini-Hochberg correction.
+The docstring of the function gives the full figures.</p>
+</section>
+<section id="make-abmc-sbl-covariance">
+<span id="make_abmc--sbl_covariance"></span><h2><code class="docutils literal notranslate"><span class="pre">make_abmc</span></code> / <code class="docutils literal notranslate"><span class="pre">sbl_covariance</span></code><a class="headerlink" href="#make-abmc-sbl-covariance" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it controls</p></th>
+<th class="head"><p>Effect of changing it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cov</span></code></p></td>
+<td><p>The beamformer covariance <span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> (default) estimates the SBL covariance from the data, as in the ABMC pipeline. A precomputed <code class="docutils literal notranslate"><span class="pre">sbl_covariance</span></code> result or any <code class="docutils literal notranslate"><span class="pre">mne.Covariance</span></code> can be passed instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P</span></code></p></td>
+<td><p>Ratio <span class="math notranslate nohighlight">\(\beta_2/\beta_1\)</span> that weights the template constraint</p></td>
+<td><p>The only free parameter. The paper says it “is empirically adjusted” and reports no value, because the useful setting depends on the recording (its own data come from 20 to 32 subdural contacts). With <code class="docutils literal notranslate"><span class="pre">P=&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">abmc_stability_curve</span></code> chooses it from the data (see below). Otherwise set it directly. The constraint column is rescaled to its lead field column, so <code class="docutils literal notranslate"><span class="pre">P</span></code> is dimensionless and the working range is 0.01 to 0.1. The lower end of this range is not marked by the “numerically inert” warning. That warning is issued only when <span class="math notranslate nohighlight">\(P\,g^{\mathsf T}c/g^{\mathsf T}g\)</span> falls below <span class="math notranslate nohighlight">\(10^{-6}\)</span>, which on a realistic fixture means <span class="math notranslate nohighlight">\(P\approx10^{-6}\)</span>, four orders of magnitude below 0.01, so every value in between runs without a warning. <code class="docutils literal notranslate"><span class="pre">P=&quot;auto&quot;</span></code> searches the default range of <code class="docutils literal notranslate"><span class="pre">abmc_stability_curve</span></code>, <span class="math notranslate nohighlight">\(10^{-4}\)</span> to <span class="math notranslate nohighlight">\(10^{4}\)</span>, and returns the lowest setting at which the result is already stable, which is usually below 0.01 (median 0.0075 on the example fixture). <code class="docutils literal notranslate"><span class="pre">make_abmc</span></code> does not take <code class="docutils literal notranslate"><span class="pre">P_range</span></code>. To select inside the recommended range, call <code class="docutils literal notranslate"><span class="pre">abmc_stability_curve(...,</span> <span class="pre">P_range=(0.01,</span> <span class="pre">1e4),</span> <span class="pre">return_optimal=True)</span></code> and pass the last value it returns as <code class="docutils literal notranslate"><span class="pre">P</span></code>. Above that range the localised peak moves well before the weights diverge. On the example fixture every peak stays at its <span class="math notranslate nohighlight">\(P\to 0\)</span> location up to <span class="math notranslate nohighlight">\(P=0.18\)</span>, but at <span class="math notranslate nohighlight">\(P=1\)</span> half of them have moved and the mean error has risen from 0.85 cm to 2.20 cm, while the first weights diverge only at <span class="math notranslate nohighlight">\(P=2.3\)</span>. A zero <code class="docutils literal notranslate"><span class="pre">blowup_fraction</span></code> therefore does not mean the result is correct. It is zero again for large <span class="math notranslate nohighlight">\(P\)</span>, where the weights are finite but the localisation is wrong. Use <code class="docutils literal notranslate"><span class="pre">result.critical_p</span></code>, the smallest <span class="math notranslate nohighlight">\(P\)</span> at which the gain denominator of some column vanishes. It is predicted before the solve and is never below 1. It is the pole of the denominator of the iterative descent and an upper bound on where that descent becomes unstable. The default closed-form solver has its own pole.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reg</span></code></p></td>
+<td><p>Diagonal loading of <span class="math notranslate nohighlight">\(R\)</span> in Stage 2</p></td>
+<td><p>The default is 0, as in the paper. Its <span class="math notranslate nohighlight">\(R = G\alpha G^{\mathsf T} + \Lambda\)</span> contains an estimated noise term for each channel and is positive definite and full rank by construction, so no loading is needed. This does not mean that the empirical covariance is too ill-conditioned to invert. <code class="docutils literal notranslate"><span class="pre">examples/plot_abmc_localization.py</span></code> measures the opposite on its own fixture: over the dimensions that the segment occupies, the empirical covariance is well conditioned, and <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code> inverts the same matrix on that page. <span class="math notranslate nohighlight">\(R\)</span> is used for a structural reason, because a diagonal <span class="math notranslate nohighlight">\(\alpha\)</span> contains no correlation between sources for the beamformer to exploit. Raise <code class="docutils literal notranslate"><span class="pre">reg</span></code> only when supplying an ill-conditioned <code class="docutils literal notranslate"><span class="pre">cov</span></code> of your own.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>How Stage 2 is solved</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;closed-form&quot;</span></code> (default) computes the fixed point of Eqs. 17 to 19 of the paper directly. <code class="docutils literal notranslate"><span class="pre">&quot;iterative&quot;</span></code> runs the gradient descent of the paper as published, for exact reproduction, and <code class="docutils literal notranslate"><span class="pre">mu</span></code>, <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> and <code class="docutils literal notranslate"><span class="pre">tol</span></code> apply only to it. The two agree to about 1e-8 when the descent is run to convergence, and a test checks this. The number of descent steps grows with the condition number of <span class="math notranslate nohighlight">\(R\)</span>, and on an ill-conditioned covariance it can reach 10⁵, which is why the descent is not the default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mu</span></code> / <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> / <code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">method=&quot;iterative&quot;</span></code>)</p></td>
+<td><p>Step size, iteration limit and tolerance of the descent</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mu=None</span></code> uses <span class="math notranslate nohighlight">\(1/\lambda_{\max}(R)\)</span>. <code class="docutils literal notranslate"><span class="pre">tol</span></code> is a distance to the fixed point, not a step size. The two differ on an ill-conditioned <span class="math notranslate nohighlight">\(R\)</span>, where the steps become small because the descent moves slowly along a shallow direction, and a step-size rule then reports convergence while the weights are still far from the fixed point. Since the fixed point is known in closed form, the distance to it can be measured directly.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_lag</span></code></p></td>
+<td><p>Search window for the template lag (samples)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> searches all lags. Restrict it when the range of the true delay is known, to avoid spurious matches.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code> / <code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">sbl_covariance</span></code>)</p></td>
+<td><p>SBL convergence</p></td>
+<td><p>The Champagne updates are repeated until the cost of Eq. 6 changes by less than <code class="docutils literal notranslate"><span class="pre">tol</span></code> (default 1e-5) or <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> (default 100) is reached.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="background.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Mathematical background</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="api.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-mcmv-scan-mcmv"><code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code> / <code class="docutils literal notranslate"><span class="pre">scan_mcmv</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-recipsiicos-cov-make-recipsiicos-lcmv"><code class="docutils literal notranslate"><span class="pre">make_recipsiicos_cov</span></code> / <code class="docutils literal notranslate"><span class="pre">make_recipsiicos_lcmv</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pairwise-mcmv-connectivity-augmented-pairwise-mcmv-connectivity"><code class="docutils literal notranslate"><span class="pre">pairwise_mcmv_connectivity</span></code> / <code class="docutils literal notranslate"><span class="pre">augmented_pairwise_mcmv_connectivity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-abmc-sbl-covariance"><code class="docutils literal notranslate"><span class="pre">make_abmc</span></code> / <code class="docutils literal notranslate"><span class="pre">sbl_covariance</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/tuning.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sepehr Shirani, Muzhi Wang and Jade Serfaty.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

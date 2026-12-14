@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mathematical background &#8212; Advance Beam Lab 0.1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0f6922ae" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'background';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Parameter tuning" href="tuning.html" />
+    <link rel="prev" title="Beamforming EEG on a finite-element head model" href="auto_examples/plot_fem_head_model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Advance Beam Lab 0.1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tuning.html">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tuning.html">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Mathematical background</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mathematical-background">
+<h1>Mathematical background<a class="headerlink" href="#mathematical-background" title="Link to this heading">#</a></h1>
+<p>Notation: <span class="math notranslate nohighlight">\(M\)</span> is the number of sensors and <span class="math notranslate nohighlight">\(N\)</span> the number of source locations.
+Bold lowercase letters are vectors and bold uppercase letters are matrices,
+<span class="math notranslate nohighlight">\(^{\mathsf T}\)</span> is the transpose and <span class="math notranslate nohighlight">\(\langle\cdot\rangle\)</span> is the time average.
+<span class="math notranslate nohighlight">\(\mathbf{I_n}\)</span> is the <span class="math notranslate nohighlight">\(n\times n\)</span> identity matrix.</p>
+<section id="the-measurement-model">
+<span id="1-the-measurement-model"></span><h2>1. The measurement model<a class="headerlink" href="#the-measurement-model" title="Link to this heading">#</a></h2>
+<p>At each time point the sensors record a linear mixture of the active sources
+and noise,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=\sum_{i} \mathbf{g_i}\, s_i(t) + \mathbf{n}(t)=\mathbf{G}\,\mathbf{s}(t)+\mathbf{n}(t).\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{x}(t)\in\mathbb{R}^{M}\)</span> is the sensor data at time <span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(s_i(t)\)</span>
+is the scalar time course of source <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{n}(t)\)</span> is additive noise
+with covariance <span class="math notranslate nohighlight">\(\mathbf{C_n}=\langle\mathbf{n}\mathbf{n}^{\mathsf T}\rangle\)</span>.
+<span class="math notranslate nohighlight">\(\mathbf{g_i}\in\mathbb{R}^{M}\)</span> is the forward field (lead field, or topography)
+of source <span class="math notranslate nohighlight">\(i\)</span>, that is, the pattern a source of unit amplitude produces across
+the sensors. It is computed once from the head model and the sensor geometry and
+is treated as known.</p>
+<p>For a source at location <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> with free orientation, the forward field is
+<span class="math notranslate nohighlight">\(\mathbf{g}=\mathbf{L}(\mathbf{r})\,\mathbf{u}\)</span>, where
+<span class="math notranslate nohighlight">\(\mathbf{L}(\mathbf{r})\in\mathbb{R}^{M\times 3}\)</span> holds the fields of unit
+dipoles along <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> is the unit orientation vector.
+With a fixed orientation <span class="math notranslate nohighlight">\(\mathbf{L}(\mathbf{r})\)</span> reduces to a single column.</p>
+<p>All the methods below start from the data covariance</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{R}=\langle\mathbf{x}\,\mathbf{x}^{\mathsf T}\rangle .\]</div>
+<p>If the sources have covariance <span class="math notranslate nohighlight">\(\mathbf{C_s}=\langle\mathbf{s}\mathbf{s}^{\mathsf T}\rangle\)</span>
+and are uncorrelated with the noise, then
+<span class="math notranslate nohighlight">\(\mathbf{R}=\mathbf{G}\,\mathbf{C_s}\,\mathbf{G}^{\mathsf T}+\mathbf{C_n}\)</span>. This
+identity is why the localisers in Section 7 peak at the true sources, and it is
+also the basis of the ReciPSIICOS decomposition in Section 10.</p>
+</section>
+<section id="the-spatial-filter-and-the-lcmv-solution">
+<span id="2-the-spatial-filter-and-the-lcmv-solution"></span><h2>2. The spatial filter, and the LCMV solution<a class="headerlink" href="#the-spatial-filter-and-the-lcmv-solution" title="Link to this heading">#</a></h2>
+<p>A spatial filter is a vector <span class="math notranslate nohighlight">\(\mathbf{w}\)</span> that estimates the time course of one
+source as a weighted sum of the sensors, <span class="math notranslate nohighlight">\(\hat s(t)=\mathbf{w}^{\mathsf T}\mathbf{x}(t)\)</span>.
+The filter is asked for unit gain on the target, <span class="math notranslate nohighlight">\(\mathbf{w}^{\mathsf T}\mathbf{g}=1\)</span>,
+so that the target passes unchanged, and for minimum output power
+<span class="math notranslate nohighlight">\(\langle\hat s^2\rangle=\mathbf{w}^{\mathsf T}\mathbf{R}\,\mathbf{w}\)</span>. Because the
+constraint holds the target fixed, the only way to lower the output power is to
+suppress everything else, that is, the other sources and the noise.</p>
+<p>This is the linearly constrained minimum variance (LCMV) problem (Van Veen et
+al., 1997). Minimising
+<span class="math notranslate nohighlight">\(\mathbf{w}^{\mathsf T}\mathbf{R}\mathbf{w}\)</span> subject to
+<span class="math notranslate nohighlight">\(\mathbf{w}^{\mathsf T}\mathbf{g}=1\)</span> with a Lagrange multiplier <span class="math notranslate nohighlight">\(\lambda\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}=\mathbf{w}^{\mathsf T}\mathbf{R}\mathbf{w}-\lambda(\mathbf{w}^{\mathsf T}\mathbf{g}-1),\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{\partial\mathcal{L}}{\partial\mathbf{w}}=2\mathbf{R}\mathbf{w}-\lambda\mathbf{g}=\mathbf{0}\;\Rightarrow\;\mathbf{w}=\tfrac{\lambda}{2}\mathbf{R}^{-1}\mathbf{g}.\]</div>
+<p>Enforcing the constraint <span class="math notranslate nohighlight">\(\mathbf{w}^{\mathsf T}\mathbf{g}=1\)</span> fixes <span class="math notranslate nohighlight">\(\lambda\)</span> and gives the LCMV filter, whose reconstructed power is <span class="math notranslate nohighlight">\(\langle\hat s^2\rangle=1/(\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{g})\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\;\mathbf{w}=\dfrac{\mathbf{R}^{-1}\mathbf{g}}{\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{g}}\;}\]</div>
+<p>Scanning <span class="math notranslate nohighlight">\(1/(\mathbf{g}(\mathbf{r})^{\mathsf T}\mathbf{R}^{-1}\mathbf{g}(\mathbf{r}))\)</span>
+over <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> is the classic beamformer power map.</p>
+</section>
+<section id="signal-cancellation-with-correlated-sources">
+<span id="3-signal-cancellation-with-correlated-sources"></span><h2>3. Signal cancellation with correlated sources<a class="headerlink" href="#signal-cancellation-with-correlated-sources" title="Link to this heading">#</a></h2>
+<p>Consider two sources with fields <span class="math notranslate nohighlight">\(\mathbf{g_1}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g_2}\)</span> and
+correlation <span class="math notranslate nohighlight">\(\rho\)</span>. The LCMV filter for source 1 can place a null anywhere except
+along <span class="math notranslate nohighlight">\(\mathbf{g_1}\)</span>. Since source 2 is correlated with source 1, the filter can
+lower its output power by passing a scaled, sign-inverted copy of source 2,
+which partly cancels source 1. The gain constraint on <span class="math notranslate nohighlight">\(\mathbf{g_1}\)</span> still holds
+at every time point, but the output variance falls. This is signal cancellation.
+The reconstructed power of source 1 is reduced by approximately a factor
+<span class="math notranslate nohighlight">\((1-\rho^2)\)</span> and goes to zero as <span class="math notranslate nohighlight">\(\rho\to 1\)</span>. Amplitudes are underestimated, the
+estimated locations move towards each other, and spurious connectivity appears
+because each filter passes a copy of the other source. MCMV and ReciPSIICOS
+remove this failure in two different ways.</p>
+</section>
+<section id="mcmv-the-joint-constraint">
+<span id="4-mcmv-the-joint-constraint"></span><h2>4. MCMV: the joint constraint<a class="headerlink" href="#mcmv-the-joint-constraint" title="Link to this heading">#</a></h2>
+<p>MCMV computes <span class="math notranslate nohighlight">\(n\)</span> filters together and requires each of them to give zero
+output for the fields of the other <span class="math notranslate nohighlight">\(n-1\)</span> sources.
+Collect the <span class="math notranslate nohighlight">\(n\)</span> forward fields as the columns of
+<span class="math notranslate nohighlight">\(\mathbf{H}=[\mathbf{g_1},\dots,\mathbf{g_n}]\in\mathbb{R}^{M\times n}\)</span> and the
+<span class="math notranslate nohighlight">\(n\)</span> filters as the columns of <span class="math notranslate nohighlight">\(\mathbf{W}=[\mathbf{w_1},\dots,\mathbf{w_n}]\)</span>. The
+constraint is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{W}^{\mathsf T}\mathbf{H}=\mathbf{I_n},\qquad\text{i.e.}\qquad \mathbf{w_i}^{\mathsf T}\mathbf{g_j}=\delta_{ij}.\]</div>
+<p>The diagonal terms (<span class="math notranslate nohighlight">\(i=j\)</span>) are the unit-gain conditions of LCMV, and the
+off-diagonal terms (<span class="math notranslate nohighlight">\(i\ne j\)</span>) are zero-gain conditions. Filter <span class="math notranslate nohighlight">\(i\)</span> therefore has
+no response to any other constrained source, and so it cannot use their
+correlation to reduce its output. The cancellation described in Section 3 does
+not occur.</p>
+<p>Minimise the total output power <span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf{W}^{\mathsf T}\mathbf{R}\mathbf{W})\)</span>
+subject to <span class="math notranslate nohighlight">\(\mathbf{W}^{\mathsf T}\mathbf{H}=\mathbf{I_n}\)</span>. With a matrix of
+Lagrange multipliers <span class="math notranslate nohighlight">\(\mathbf{\Lambda}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}=\mathrm{Tr}(\mathbf{W}^{\mathsf T}\mathbf{R}\mathbf{W})-\mathrm{Tr}\big(\mathbf{\Lambda}(\mathbf{W}^{\mathsf T}\mathbf{H}-\mathbf{I_n})\big),\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{\partial\mathcal{L}}{\partial\mathbf{W}}=2\mathbf{R}\mathbf{W}-\mathbf{H}\mathbf{\Lambda}=\mathbf{0}\;\Rightarrow\;\mathbf{W}=\tfrac12\mathbf{R}^{-1}\mathbf{H}\,\mathbf{\Lambda},\]</div>
+<p>since <span class="math notranslate nohighlight">\(\partial\,\mathrm{Tr}(\mathbf{\Lambda}\mathbf{W}^{\mathsf T}\mathbf{H})/\partial\mathbf{W}=\mathbf{H}\mathbf{\Lambda}\)</span>. The constraint then gives <span class="math notranslate nohighlight">\(\mathbf{\Lambda}=2(\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{H})^{-1}\)</span>. This matrix is symmetric, so the transpose does not change the result below, although it matters in this step.</p>
+<p>Substituting into the constraint <span class="math notranslate nohighlight">\(\mathbf{W}^{\mathsf T}\mathbf{H}=\mathbf{I}\)</span>
+fixes <span class="math notranslate nohighlight">\(\mathbf{\Lambda}\)</span> and gives the MCMV weights (Moiseev et al. 2011,
+Eq. 5):</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\;\mathbf{W}=\mathbf{R}^{-1}\mathbf{H}\,\big(\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{H}\big)^{-1}\;}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{R}^{-1}\mathbf{H}\)</span> holds the ordinary inverse-covariance filters,
+and the factor <span class="math notranslate nohighlight">\((\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{H})^{-1}\)</span> combines
+them so that all <span class="math notranslate nohighlight">\(n^2\)</span> gain conditions hold at once. For <span class="math notranslate nohighlight">\(n=1\)</span> the bracket is a
+scalar and the expression is the LCMV filter of Section 2, so MCMV is a
+generalisation of LCMV. The matrix <span class="math notranslate nohighlight">\(\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{H}\)</span>
+is invertible when the constrained fields are linearly independent. It becomes
+singular when two sources share both location and orientation (two filters
+would then be asked for contradictory outputs), and the implementation detects
+and reports this case.</p>
+<p>In this package the filters are computed by <code class="docutils literal notranslate"><span class="pre">make_mcmv(...)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">apply_mcmv(...)</span></code> applies them to <code class="docutils literal notranslate"><span class="pre">Raw</span></code>, <code class="docutils literal notranslate"><span class="pre">Epochs</span></code>, <code class="docutils literal notranslate"><span class="pre">Evoked</span></code> or array data.</p>
+</section>
+<section id="whitening-and-why-mixed-sensor-types-need-it">
+<span id="5-whitening-and-why-mixed-sensor-types-need-it"></span><h2>5. Whitening, and why mixed sensor types need it<a class="headerlink" href="#whitening-and-why-mixed-sensor-types-need-it" title="Link to this heading">#</a></h2>
+<p>With more than one sensor type the data covariance combines quantities in
+different physical units: magnetometers in tesla (<span class="math notranslate nohighlight">\(\sim10^{-13}\)</span>), gradiometers
+in T/m and EEG in volts. The scalar <span class="math notranslate nohighlight">\(\mathbf{w}^{\mathsf T}\mathbf{R}\mathbf{w}\)</span>
+then adds <span class="math notranslate nohighlight">\(\mathrm{T}^2\)</span>, <span class="math notranslate nohighlight">\((\mathrm{T/m})^2\)</span> and cross terms, and
+<span class="math notranslate nohighlight">\(\mathbf{R}^{-1}\)</span> is dominated numerically by the block with the largest values.
+The filter then responds almost only to that sensor type, which makes the
+result wrong, however well the matrix is conditioned.</p>
+<p>Whitening removes the problem by a change of coordinates. A whitener <span class="math notranslate nohighlight">\(\mathbf{W_n}\)</span> is built from
+the noise covariance so that <span class="math notranslate nohighlight">\(\mathbf{W_n}\mathbf{C_n}\mathbf{W_n}^{\mathsf T}=\mathbf{I}\)</span>,
+from the eigendecomposition
+<span class="math notranslate nohighlight">\(\mathbf{C_n}=\mathbf{U}\mathbf{\Lambda}\mathbf{U}^{\mathsf T}\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf{W_n}=\mathbf{\Lambda_r}^{-1/2}\mathbf{U_r}^{\mathsf T}\)</span>, keeping only
+the <span class="math notranslate nohighlight">\(r\)</span> non-negligible eigenpairs (the numerical rank, which falls below <span class="math notranslate nohighlight">\(M\)</span>
+after Maxwell filtering or ICA). The lead field and the covariance are whitened,</p>
+<div class="math notranslate nohighlight">
+\[\tilde{\mathbf{H}}=\mathbf{W_n}\mathbf{H},\qquad \tilde{\mathbf{R}}=\mathbf{W_n}\mathbf{R}\,\mathbf{W_n}^{\mathsf T},\]</div>
+<p>MCMV is solved in that space, and the whitener is folded back into the returned
+weights so that they act on the sensor data
+(<span class="math notranslate nohighlight">\(\hat{\mathbf{s}}=\tilde{\mathbf{W}}^{\mathsf T}\mathbf{W_n}\mathbf{x}\)</span>). In
+whitened coordinates every channel is dimensionless with unit noise variance, and
+the sensor types can be combined.</p>
+<p>For a single sensor type, such as a CTF gradiometer array, the ad-hoc noise model
+used when <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code> is not given is a scalar multiple of the identity. The
+whitener is then a global scale, which cancels in the unit-gain filter. A
+measured single-type <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code> is not a global scale, and because the <code class="docutils literal notranslate"><span class="pre">reg</span></code>
+diagonal loading is applied in the whitened space, the result depends on it. At
+<code class="docutils literal notranslate"><span class="pre">reg=0</span></code> the unit-gain filter does not depend on the noise covariance (checked to
+1e-13), but at the default <code class="docutils literal notranslate"><span class="pre">reg=0.05</span></code> the weights change by about 30% on the
+gradiometer array of the MNE <code class="docutils literal notranslate"><span class="pre">sample</span></code> dataset. So whitening has an effect on a
+single sensor type whenever <code class="docutils literal notranslate"><span class="pre">reg</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>. MNE counts magnetometers and gradiometers
+as two sensor types, so a combined MEG array needs a <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code>, and <code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code>
+raises an error without one, as <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code> does.</p>
+<p>The rank also has to be found separately for each sensor type. A single global
+eigenvalue threshold would discard the type with the smaller units as if it were
+null space. The package calls <code class="docutils literal notranslate"><span class="pre">mne.cov.compute_whitener</span></code>, the routine that
+<code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code> uses, so a single-source MCMV reproduces the whitening of MNE
+exactly. Without <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code>, the ad-hoc per-type model of MNE is used.</p>
+</section>
+<section id="weight-normalisation">
+<span id="6-weight-normalisation"></span><h2>6. Weight normalisation<a class="headerlink" href="#weight-normalisation" title="Link to this heading">#</a></h2>
+<p>Three weight normalisations are accepted, and the choice determines the units
+and meaning of the reconstructed values.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">weight_norm=&quot;unit-gain&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">None</span></code>) the filter is that of Eq. 5. The gain
+constraint <span class="math notranslate nohighlight">\(\mathbf{W}^{\mathsf T}\mathbf{H}=\mathbf{I}\)</span> holds on the lead field
+itself, so the reconstructed amplitudes are in physical source units. This is
+the option to use when amplitudes are compared.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">weight_norm=&quot;array-gain&quot;</span></code> each lead field column is normalised before the
+constraint is imposed, so that <span class="math notranslate nohighlight">\(\mathbf{w_i}^{\mathsf T}\mathbf{h_i}=\lVert\tilde{\mathbf{h}}_i\rVert\)</span>,
+where <span class="math notranslate nohighlight">\(\tilde{\mathbf{h}}_i\)</span> is the whitened lead field column. This removes the
+depth bias of unit gain. A deep source has a small lead field column, so a
+unit-gain filter must amplify to reach unit gain, and the reconstruction is
+inflated wherever the forward field is weak. Array gain is the option without
+depth bias when there is no noise covariance to normalise against. The norm is
+taken on the whitened column because the norm of the raw column adds squared
+entries in different units (<span class="math notranslate nohighlight">\(\mathrm{T}^2\)</span>, <span class="math notranslate nohighlight">\((\mathrm{T/m})^2\)</span> and
+<span class="math notranslate nohighlight">\(\mathrm{V}^2\)</span>) as soon as sensor types are mixed, and the type with the larger
+numbers would dominate it. In return, array-gain amplitudes are in units of the
+noise, and they cannot be compared between analyses that used different noise
+covariances.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">weight_norm=&quot;unit-noise-gain&quot;</span></code> each filter is rescaled so that
+<span class="math notranslate nohighlight">\(\mathbf{w_i}^{\mathsf T}\mathbf{C_n}\mathbf{w_i}=1\)</span>, that is, the output noise
+has unit variance. Since the solution is computed in whitened space, this is the
+unit Euclidean norm of the whitened filter, which is the definition used by MNE.
+The equality with <span class="math notranslate nohighlight">\(\mathbf{w_i}^{\mathsf T}\mathbf{C_n}\mathbf{w_i}=1\)</span> is exact
+only when the whitener is a single block. <code class="docutils literal notranslate"><span class="pre">mne.cov.compute_whitener</span></code>
+eigendecomposes the noise covariance separately for each group of sensor types,
+so on a combined MEG and EEG array the whitened noise covariance is the identity
+except for its cross-type blocks, and the noise gain differs from 1 (by about one
+tenth in power on the <code class="docutils literal notranslate"><span class="pre">sample</span></code> data). <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code> behaves in the same way. Unit
+noise gain equalises the noise floor across locations, which suits power maps
+because deep, low-SNR locations are not penalised, but physical amplitude is
+lost.</p>
+</section>
+<section id="the-scanning-localisers-mai-mpz-mer-and-rmer">
+<span id="7-the-scanning-localisers-mai-mpz-mer-and-rmer"></span><h2>7. The scanning localisers: MAI, MPZ, MER and rMER<a class="headerlink" href="#the-scanning-localisers-mai-mpz-mer-and-rmer" title="Link to this heading">#</a></h2>
+<p>MCMV has to be told which sources to constrain. The localisers are scalar maps
+that peak at the true sources. They are built from four <span class="math notranslate nohighlight">\(n\times n\)</span> matrices
+(Moiseev et al. 2011, Table 2), each formed from the lead field and one
+covariance,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{S}=\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{H},\qquad \mathbf{G}=\mathbf{H}^{\mathsf T}\mathbf{C_n}^{-1}\mathbf{H},\]</div>
+<p>(In this section and the next, <span class="math notranslate nohighlight">\(\mathbf{G}\)</span> denotes this <span class="math notranslate nohighlight">\(n\times n\)</span> localiser
+matrix. Elsewhere in this document <span class="math notranslate nohighlight">\(G\)</span> is the <span class="math notranslate nohighlight">\(M\times N\)</span> lead field and <span class="math notranslate nohighlight">\(g\)</span> one
+of its columns.)</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{T}=\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\mathbf{C_n}\mathbf{R}^{-1}\mathbf{H},\qquad \mathbf{E}=\mathbf{H}^{\mathsf T}\mathbf{R}^{-1}\bar{\mathbf{R}}\,\mathbf{R}^{-1}\mathbf{H},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{\mathbf{R}}=\langle\bar{\mathbf{b}}\bar{\mathbf{b}}^{\mathsf T}\rangle\)</span>
+is the covariance of the epoch-averaged (evoked) field. The four localisers of
+Table 1 in the paper are listed below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Localiser</p></th>
+<th class="head"><p>Formula</p></th>
+<th class="head"><p>Value at <span class="math notranslate nohighlight">\(n=1\)</span></p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MAI (activity index)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf{G}\mathbf{S}^{-1})-n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\zeta-1=\dfrac{\mathbf{g}^{\mathsf T}\mathbf{C_n}^{-1}\mathbf{g}}{\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{g}}-1\)</span></p></td>
+<td><p>stable, broad peaks</p></td>
+</tr>
+<tr class="row-odd"><td><p>MPZ (pseudo-Z)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf{S}\mathbf{T}^{-1})-n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\bar Z-1=\dfrac{\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{g}}{\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{C_n}\mathbf{R}^{-1}\mathbf{g}}-1\)</span></p></td>
+<td><p>sharper peaks</p></td>
+</tr>
+<tr class="row-even"><td><p>MER (evoked)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf{E}\mathbf{T}^{-1})\)</span></p></td>
+<td><p>evoked pseudo-Z</p></td>
+<td><p>phase-locked responses</p></td>
+</tr>
+<tr class="row-odd"><td><p>rMER (reduced evoked)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Tr}(\mathbf{E}\mathbf{S}^{-1})\)</span></p></td>
+<td><p>reduced evoked pseudo-Z</p></td>
+<td><p>evoked responses without a clean <span class="math notranslate nohighlight">\(\mathbf{C_n}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The quantity <span class="math notranslate nohighlight">\(\zeta\)</span> is a ratio of signal plus noise to noise. The term
+<span class="math notranslate nohighlight">\((\mathbf{g}^{\mathsf T}\mathbf{R}^{-1}\mathbf{g})^{-1}\)</span> is the total reconstructed
+power (signal and leaked noise) and <span class="math notranslate nohighlight">\((\mathbf{g}^{\mathsf T}\mathbf{C_n}^{-1}\mathbf{g})^{-1}\)</span>
+is the power of the noise alone, so subtracting 1 gives a signal-to-noise ratio
+that is zero where there is no source. The multi-source localisers extend this to
+the whole constrained set. The paper proves two properties, and the tests check
+them. The two power localisers are non-negative and ordered, with MAI greater
+than or equal to MPZ (MPZ has sharper but noisier peaks). The global maximum of
+each localiser is at the true source configuration for any <span class="math notranslate nohighlight">\(\mathbf{C_n}\)</span>, so
+they are unbiased. MAI and MPZ apply to induced and oscillatory activity, while
+MER and rMER apply to phase-locked responses and need <span class="math notranslate nohighlight">\(\bar{\mathbf{R}}\)</span>.</p>
+<p>All the localisers are computed in the whitened space, where
+<span class="math notranslate nohighlight">\(\mathbf{C_n}=\mathbf{I}\)</span>. They do not change under whitening, so the values equal
+those of the formulas above.</p>
+</section>
+<section id="data-driven-orientation-in-closed-form">
+<span id="8-data-driven-orientation-in-closed-form"></span><h2>8. Data-driven orientation in closed form<a class="headerlink" href="#data-driven-orientation-in-closed-form" title="Link to this heading">#</a></h2>
+<p>For a free-orientation forward each candidate location contributes an <span class="math notranslate nohighlight">\(M\times 3\)</span>
+block <span class="math notranslate nohighlight">\(\mathbf{H_k}=[\mathbf{h}^x_k,\mathbf{h}^y_k,\mathbf{h}^z_k]\)</span>. The orientation
+<span class="math notranslate nohighlight">\(\mathbf{u_k}\)</span> (with <span class="math notranslate nohighlight">\(\mathbf{g_k}=\mathbf{H_k}\mathbf{u_k}\)</span>) is the one that
+maximises the localiser given the sources already found, whose fields form the
+reference block <span class="math notranslate nohighlight">\(\mathbf{H_R}\)</span>. Moiseev et al. show that this orientation is the
+leading eigenvector of the <span class="math notranslate nohighlight">\(3\times 3\)</span> generalised eigenproblem
+<span class="math notranslate nohighlight">\(\mathbf{D}\,\mathbf{u_k}=\lambda\,\mathbf{F}\,\mathbf{u_k}\)</span>, so no scan over
+angles is needed. The two matrices are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{F}=\mathbf{A}_{kk}-\mathbf{A}_{kR}\mathbf{A}_{RR}^{-1}\mathbf{A}_{Rk},\]</div>
+<div class="math notranslate nohighlight">
+\[\mathbf{D}=\mathbf{A}_{kR}\mathbf{A}_{RR}^{-1}\mathbf{B}_{RR}\mathbf{A}_{RR}^{-1}\mathbf{A}_{Rk}-\mathbf{A}_{kR}\mathbf{A}_{RR}^{-1}\mathbf{B}_{Rk}-\mathbf{B}_{kR}\mathbf{A}_{RR}^{-1}\mathbf{A}_{Rk}+\mathbf{B}_{kk}.\]</div>
+<p>where <span class="math notranslate nohighlight">\((\mathbf{A},\mathbf{B})\)</span> is the (denominator, numerator) pair of the
+localiser: <span class="math notranslate nohighlight">\((\mathbf{S},\mathbf{G})\)</span> for MAI, <span class="math notranslate nohighlight">\((\mathbf{T},\mathbf{S})\)</span> for MPZ,
+<span class="math notranslate nohighlight">\((\mathbf{T},\mathbf{E})\)</span> for MER and <span class="math notranslate nohighlight">\((\mathbf{S},\mathbf{E})\)</span> for rMER. The
+subscripted blocks are the matrices of Table 2 evaluated between <span class="math notranslate nohighlight">\(\mathbf{H_R}\)</span>
+and <span class="math notranslate nohighlight">\(\mathbf{H_k}\)</span>. <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> is the Schur complement of the denominator,
+which removes the contribution of the sources already found, and <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> is
+the corresponding form of the numerator. For the first source there are no
+reference sources and the problem reduces to</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{B}_{kk}\mathbf{u}=\lambda\mathbf{A}_{kk}\mathbf{u}.\]</div>
+<p>This is computed by <code class="docutils literal notranslate"><span class="pre">optimal_orientation(...)</span></code>.</p>
+</section>
+<section id="the-sequential-source-search">
+<span id="9-the-sequential-source-search"></span><h2>9. The sequential source search<a class="headerlink" href="#the-sequential-source-search" title="Link to this heading">#</a></h2>
+<p>The parameter space of <span class="math notranslate nohighlight">\(n\)</span> sources is too large to scan jointly, so Moiseev et
+al. (2011) search for the sources one at a time. The first source is found by
+scanning the single-source localiser over the grid, with the optimal orientation
+at each location. It is then fixed as a reference, and the multi-source
+localiser is scanned for the second source, so that every candidate is evaluated
+together with the first. Each later iteration adds one source in the same way.
+Every new source joins the joint constraint, so the cancellation that hid
+correlated activity is removed step by step and sources that were masked become
+visible.</p>
+<p>The search has to be stopped by the user. After source <span class="math notranslate nohighlight">\(k\)</span> is added, its pseudo-Z
+<span class="math notranslate nohighlight">\(\bar z_k=(\mathbf{w_k}^{\mathsf T}\mathbf{R}\mathbf{w_k})/(\mathbf{w_k}^{\mathsf T}\mathbf{C_n}\mathbf{w_k})\)</span>,
+is computed with <span class="math notranslate nohighlight">\(\mathbf{w_k}\)</span> taken from the joint <span class="math notranslate nohighlight">\(k\)</span>-source MCMV filter. A
+single-source LCMV filter at the same location would still suffer the
+cancellation that the joint constraint has just removed. Real sources have a
+large <span class="math notranslate nohighlight">\(\bar z_k\)</span>. Once the search starts adding noise, <span class="math notranslate nohighlight">\(\bar z_k\)</span> falls to a
+baseline and fluctuates around it. This baseline is in general not 1 and has to
+be judged from the data, so <code class="docutils literal notranslate"><span class="pre">scan_mcmv</span></code> runs for the requested <code class="docutils literal notranslate"><span class="pre">n_sources</span></code> and
+returns the whole <code class="docutils literal notranslate"><span class="pre">pseudo_z</span></code> sequence, from which the elbow can be read. The
+search does not order the sources by strength. Each step maximises the joint
+localiser given the sources already fixed, and a later source can have the
+larger <span class="math notranslate nohighlight">\(\bar z_k\)</span>. <code class="docutils literal notranslate"><span class="pre">scan_mcmv(...)</span></code> returns the sources found, their
+orientations in head coordinates, the pseudo-Z sequence, the localiser map of
+each iteration and an <code class="docutils literal notranslate"><span class="pre">MCMVBeamformer</span></code> that can be applied directly.</p>
+</section>
+<section id="recipsiicos-cleaning-the-covariance">
+<span id="10-recipsiicos-cleaning-the-covariance"></span><h2>10. ReciPSIICOS: cleaning the covariance<a class="headerlink" href="#recipsiicos-cleaning-the-covariance" title="Link to this heading">#</a></h2>
+<p>ReciPSIICOS deals with the same cancellation in a different way. The filter is
+the ordinary LCMV, and the data covariance is modified so that the filter no
+longer cancels correlated sources.</p>
+<section id="the-vectorised-covariance">
+<h3>The vectorised covariance<a class="headerlink" href="#the-vectorised-covariance" title="Link to this heading">#</a></h3>
+<p>Stack the columns of the <span class="math notranslate nohighlight">\(M\times M\)</span> covariance into a vector
+<span class="math notranslate nohighlight">\(\mathrm{vec}(\mathbf{R})\in\mathbb{R}^{M^2}\)</span>. Using
+<span class="math notranslate nohighlight">\(\mathbf{R}=\mathbf{G}\mathbf{C_s}\mathbf{G}^{\mathsf T}+\mathbf{C_n}\)</span> and
+<span class="math notranslate nohighlight">\(\mathrm{vec}(\mathbf{g_i}\mathbf{g_j}^{\mathsf T})=\mathbf{g_j}\otimes\mathbf{g_i}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{vec}(\mathbf{R})=\sum_i [\mathbf{C_s}]_{ii}\,\mathrm{vec}(\mathbf{g_i}\mathbf{g_i}^{\mathsf T})+\sum_{i&lt;j}[\mathbf{C_s}]_{ij}\,\mathrm{vec}(\mathbf{g_i}\mathbf{g_j}^{\mathsf T}+\mathbf{g_j}\mathbf{g_i}^{\mathsf T})+\mathrm{vec}(\mathbf{C_n}).\]</div>
+<p>The first sum contains the auto-products, which carry the source powers, and
+the second contains the symmetric cross-products, which carry the couplings
+between sources. An LCMV beamformer cancels correlated sources through these
+couplings. If the cross-product part is removed from the covariance, the
+cancellation cannot occur.</p>
+</section>
+<section id="the-working-space">
+<h3>The working space<a class="headerlink" href="#the-working-space" title="Link to this heading">#</a></h3>
+<p>The original study used a single MEG array with one sensor type and built the
+projector in sensor space. Two changes are made here for general use. The first
+is our own and the second follows the paper.</p>
+<p>The first change is noise whitening. Section 2.6 of the paper mentions whitening
+only to say that it changes the forward operator, so the projector would have to
+be rebuilt in the whitened space. The study did not whiten and worked in sensor
+space. Whitening here (with <code class="docutils literal notranslate"><span class="pre">mne.cov.compute_whitener</span></code>, per sensor type) is
+therefore our addition and not part of the published method. It is needed when
+magnetometers (T) and gradiometers (T/m) are combined, since otherwise the
+covariance is dominated by the type with the larger units.</p>
+<p>The second change is a reduction to virtual sensors. The whitened lead field is
+reduced by a truncated SVD to the <span class="math notranslate nohighlight">\(q\)</span> directions that carry a chosen fraction of
+its variance (<code class="docutils literal notranslate"><span class="pre">pct_var</span></code>). The paper keeps 90%, or 95% for its real data, and the
+default here is 0.99. Because the SVD is taken on the whitened lead field, <span class="math notranslate nohighlight">\(q\)</span>
+depends on the noise model as well as on the array, so it is quoted here for a
+stated configuration. On the <code class="docutils literal notranslate"><span class="pre">sample</span></code> MEG array (305 good channels, oct-6
+free-orientation forward) with the dataset’s own <code class="docutils literal notranslate"><span class="pre">sample_audvis-cov.fif</span></code> as
+<code class="docutils literal notranslate"><span class="pre">noise_cov</span></code>, <code class="docutils literal notranslate"><span class="pre">pct_var=0.99</span></code> gives <span class="math notranslate nohighlight">\(q=67\)</span> for the 102 magnetometers, <span class="math notranslate nohighlight">\(q=73\)</span> for
+the 203 gradiometers and <span class="math notranslate nohighlight">\(q=84\)</span> for all 305 channels. With the ad-hoc noise model
+(<code class="docutils literal notranslate"><span class="pre">noise_cov=None</span></code>) the single-type values fall to <span class="math notranslate nohighlight">\(q=31\)</span> and <span class="math notranslate nohighlight">\(q=47\)</span>. Combined MEG
+has no ad-hoc case, because it does not run without a <code class="docutils literal notranslate"><span class="pre">noise_cov</span></code>. The
+<span class="math notranslate nohighlight">\(M^2\times M^2\)</span> correlation Gram matrix would be <span class="math notranslate nohighlight">\(93\text{k}\times 93\text{k}\)</span>
+for a 306-channel array, and in the <span class="math notranslate nohighlight">\(q\)</span>-dimensional working space it is a few
+thousand rows square.</p>
+<p>Let <span class="math notranslate nohighlight">\(\mathbf{B}=\mathbf{U_q}^{\mathsf T}\mathbf{W}\)</span> be the combined operator,
+which whitens by <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> and keeps the <span class="math notranslate nohighlight">\(q\)</span> principal directions
+<span class="math notranslate nohighlight">\(\mathbf{U_q}\)</span> of the whitened lead field. The lead field <span class="math notranslate nohighlight">\(\mathbf{B}\mathbf{G}\)</span>,
+the covariance <span class="math notranslate nohighlight">\(\mathbf{B}\mathbf{R}\mathbf{B}^{\mathsf T}\)</span> and the projector are
+all defined in this working space.</p>
+</section>
+<section id="building-the-projector">
+<h3>Building the projector<a class="headerlink" href="#building-the-projector" title="Link to this heading">#</a></h3>
+<p>The projector is built from the forward model alone. The working-space
+auto-product vectors over the source grid form the columns of <span class="math notranslate nohighlight">\(G_p\)</span>, and the
+symmetric cross-product vectors form <span class="math notranslate nohighlight">\(G_c\)</span>. Two projectors are implemented.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> (Eq. 10) the SVD of <span class="math notranslate nohighlight">\(G_p\)</span> is taken, the <span class="math notranslate nohighlight">\(K\)</span> leading left
+singular vectors <span class="math notranslate nohighlight">\(\mathbf{U_K}\)</span> are kept, and the data are projected onto this
+power subspace, <span class="math notranslate nohighlight">\(\mathbf{P}=\mathbf{U_K}\mathbf{U_K}^{\mathsf T}\)</span>. Power is
+retained, and the part of the correlation subspace that is close to orthogonal
+to it is removed.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">whitened</span></code> (Eqs. 15 to 17) the space is first whitened by the power subspace.
+This uses <span class="math notranslate nohighlight">\(C_p=G_pG_p^{\mathsf T}\)</span> and its inverse square root restricted to its
+range, <span class="math notranslate nohighlight">\(W_p=\mathbf{E}\mathbf{\Lambda}^{-1/2}\mathbf{E}^{\mathsf T}\)</span>. The
+auto-products span at most the symmetric subspace of dimension <span class="math notranslate nohighlight">\(q(q{+}1)/2\)</span>, so
+<span class="math notranslate nohighlight">\(C_p\)</span> is never full rank. Its null space is dropped (not filled by a ridge), and
+only the retained eigenvalues are stabilised by a ridge of <code class="docutils literal notranslate"><span class="pre">reg</span></code> times their
+mean. In the whitened space the <span class="math notranslate nohighlight">\(K\)</span> leading correlation directions are projected
+out, and the result is transformed back. Because the power directions have been
+scaled to unit size first, they are preserved much better than with
+<code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code>. <span class="math notranslate nohighlight">\(W_p\)</span> spans only the symmetric subspace, so a rank <span class="math notranslate nohighlight">\(K\)</span> equal to or
+above the retained rank of <span class="math notranslate nohighlight">\(C_\mathrm{pwr}\)</span> removes all of it and reduces the
+covariance to zero. The code warns when the requested rank reaches this bound.
+The retained rank is the number of independent working-space topographies. It
+is at most <span class="math notranslate nohighlight">\(q(q{+}1)/2\)</span>, but on a small or rank-deficient grid it is reached much
+earlier, and this is where the warning is usually seen.</p>
+</section>
+<section id="applying-the-projector">
+<h3>Applying the projector<a class="headerlink" href="#applying-the-projector" title="Link to this heading">#</a></h3>
+<p>The projected vector is reshaped into a matrix and symmetrised (Eq. 11),</p>
+<div class="math notranslate nohighlight">
+\[\tilde{\mathbf{R}}=\tfrac12\big(\mathbf{M}+\mathbf{M}^{\mathsf T}\big),\qquad \mathbf{M}=\mathrm{vec}^{-1}\big(\mathbf{P}\,\mathrm{vec}(\mathbf{B}\mathbf{R}\mathbf{B}^{\mathsf T})\big).\]</div>
+<p>Removing a subspace can make <span class="math notranslate nohighlight">\(\tilde{\mathbf{R}}\)</span> indefinite, but a beamformer
+needs a positive semi-definite covariance. The eigenvalues are therefore
+replaced by their absolute values (the spectral flip of Eq. 12). If a large
+fraction of the covariance energy was in negative eigenvalues (warning threshold
+20% by default, Eq. 24), the rank <span class="math notranslate nohighlight">\(K\)</span> was too aggressive, and a warning is
+issued.</p>
+</section>
+<section id="solving-the-beamformer-in-the-working-space">
+<h3>Solving the beamformer in the working space<a class="headerlink" href="#solving-the-beamformer-in-the-working-space" title="Link to this heading">#</a></h3>
+<p>Whitening and the virtual-sensor reduction both change the space, so the cleaned
+covariance cannot be passed back to <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code>, which would whiten a second time
+and use the wrong lead field. The LCMV is instead solved in the working space
+with MNE’s own filter computation (orientation selection, weight normalisation
+and rank handling) and an identity whitener, since the working-space noise is
+white by construction. The reduction operator <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> is then stored in the
+returned <code class="docutils literal notranslate"><span class="pre">Beamformer</span></code> as its whitener, so <code class="docutils literal notranslate"><span class="pre">apply_lcmv</span></code> applies the whole pipeline
+to sensor data.</p>
+<p>For a free orientation (Eqs. 22 and 23) the local <span class="math notranslate nohighlight">\(M\times 3\)</span> lead field at each
+location is reduced by a local SVD to its two dominant tangential topographies.
+The power set then has three columns per location and the correlation set four
+columns per pair of locations.</p>
+</section>
+<section id="choosing-the-rank-k">
+<span id="choosing-the-rank-"></span><h3>Choosing the rank <span class="math notranslate nohighlight">\(K\)</span><a class="headerlink" href="#choosing-the-rank-k" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(K\)</span> is the only free parameter. The projector depends only on the forward model,
+so it is built once and reused for all datasets that share that forward.
+<code class="docutils literal notranslate"><span class="pre">recipsiicos_rank_curve(...)</span></code> returns the retained power and correlation energy
+as a function of <span class="math notranslate nohighlight">\(K\)</span> (Eqs. 20 and 21), computed in closed form for all ranks
+from one decomposition. With <code class="docutils literal notranslate"><span class="pre">return_optimal=True</span></code> it also returns the rank
+<span class="math notranslate nohighlight">\(K^*\)</span> at the 45° point, where the correlation subspace stops emptying faster
+than the power subspace (Section 2.4 of the paper). The two methods run along
+the rank axis in opposite directions. The least restrictive end is <span class="math notranslate nohighlight">\(K=q^2\)</span> for
+<code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> and <span class="math notranslate nohighlight">\(K=0\)</span> for <code class="docutils literal notranslate"><span class="pre">whitened</span></code> (which is why Fig. 19 of the paper shows
+the ReciPSIICOS scale in descending order). Neither end leaves the covariance
+unchanged. <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> projects onto the singular directions of
+<span class="math notranslate nohighlight">\(G_\mathrm{pwr}\)</span>, of which there are only <span class="math notranslate nohighlight">\(\min(q^2, n_\mathrm{cols})\)</span>, so on a
+decimated grid <span class="math notranslate nohighlight">\(K\)</span> is capped below <span class="math notranslate nohighlight">\(q^2\)</span> without a warning and the curves are
+flat above the cap. <code class="docutils literal notranslate"><span class="pre">whitened</span></code> is confined at every rank to the retained range of
+<span class="math notranslate nohighlight">\(C_\mathrm{pwr}\)</span>. The curves therefore rise with <span class="math notranslate nohighlight">\(K\)</span> for <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> and fall
+with <span class="math notranslate nohighlight">\(K\)</span> for <code class="docutils literal notranslate"><span class="pre">whitened</span></code>, and <span class="math notranslate nohighlight">\(K^*\)</span> is found accordingly. <span class="math notranslate nohighlight">\(K\)</span> is defined in the
+<span class="math notranslate nohighlight">\(q^2\)</span>-dimensional working covariance space. <code class="docutils literal notranslate"><span class="pre">make_recipsiicos_cov(...)</span></code> returns
+the cleaned <code class="docutils literal notranslate"><span class="pre">mne.Covariance</span></code> for inspection, and <code class="docutils literal notranslate"><span class="pre">make_recipsiicos_lcmv(...)</span></code>
+builds the beamformer in one call.</p>
+</section>
+<section id="real-data">
+<h3>Real data<a class="headerlink" href="#real-data" title="Link to this heading">#</a></h3>
+<p>Free-orientation MEG needs <code class="docutils literal notranslate"><span class="pre">reduce_rank=True</span></code>. In a spherical conductor a radial
+source produces no external magnetic field, so a three-orientation MEG lead field
+has rank two at each location, and the working-space LCMV is singular unless the
+forward rank per source is reduced, as in <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code>. Either pass
+<code class="docutils literal notranslate"><span class="pre">reduce_rank=True</span></code> or use a fixed-orientation forward.</p>
+<p>The correlation Gram matrix grows as <span class="math notranslate nohighlight">\(O(N^2)\)</span> with the number of sources. The
+<code class="docutils literal notranslate"><span class="pre">whitened</span></code> projector and both rank curves enumerate every pair of sources, so a
+full-resolution grid of tens of thousands of vertices is impractical. The
+projector should be built on a decimated source space (a few thousand vertices,
+as in the paper, or a cortical label) and reused for datasets that share the
+forward. The <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> projector uses only the auto-products and grows
+linearly with <span class="math notranslate nohighlight">\(N\)</span>.</p>
+<p>Memory is set mainly by <span class="math notranslate nohighlight">\(q\)</span>, and the peak holds nine Gram-sized matrices, not
+one. The cross-product columns are added to the Gram matrix in blocks whose size
+is chosen from a 64 MiB budget, so <span class="math notranslate nohighlight">\(G_c\)</span>, with its <span class="math notranslate nohighlight">\(O(N^2)\)</span> columns of length
+<span class="math notranslate nohighlight">\(q^2\)</span>, is never held in memory. What is held is a set of <span class="math notranslate nohighlight">\(q^2\times q^2\)</span>
+operators. At the peak of the <code class="docutils literal notranslate"><span class="pre">whitened</span></code> build nine of them exist at once: the
+correlation Gram, the power Gram, the power whitener and its inverse, the
+whitened correlation Gram and its eigenvectors, the identity of Eq. 17, the
+rank-<span class="math notranslate nohighlight">\(K\)</span> outer product subtracted from it, and the projector being assembled.
+The memory to plan for is therefore <span class="math notranslate nohighlight">\(9\times 8q^4\)</span> bytes, not <span class="math notranslate nohighlight">\(8q^4\)</span>. A single
+Gram matrix takes 99 MiB at <span class="math notranslate nohighlight">\(q=60\)</span> and 1.5 GiB at <span class="math notranslate nohighlight">\(q=120\)</span>. The measured peak for
+arrays alone, on a 200-source grid, is 0.9 GiB at <span class="math notranslate nohighlight">\(q=60\)</span> and 2.8 GiB at <span class="math notranslate nohighlight">\(q=80\)</span>,
+and LAPACK needs its own workspace in addition. Memory also depends somewhat on
+<span class="math notranslate nohighlight">\(N\)</span>. The auto-product matrix is <span class="math notranslate nohighlight">\(q^2\times 3N\)</span> for a free-orientation forward
+and is held twice while it is stacked, which is why the <code class="docutils literal notranslate"><span class="pre">recipsiicos</span></code> projector
+(for which it is the only large array) peaks at 135 MiB with 200 sources at
+<span class="math notranslate nohighlight">\(q=60\)</span> and at 1.5 GiB with 3000. Even so, <span class="math notranslate nohighlight">\(q\)</span> enters to the fourth power, and it
+is <span class="math notranslate nohighlight">\(q\)</span> rather than <span class="math notranslate nohighlight">\(N\)</span> that makes the projector too large to compute.</p>
+<p>The rank curve needs a forward model with a rich lead field structure. On a
+single-shell sphere model the tangential lead fields have such low rank that the
+power subspace reduces to a few directions, and the curve degenerates because
+there is nothing to separate. A realistic BEM forward gives the smooth,
+separable curve that the 45° criterion assumes. On a degenerate curve <span class="math notranslate nohighlight">\(K^*\)</span>
+falls back to a rank close to the identity, and not to one that removes the
+whole covariance.</p>
+</section>
+</section>
+<section id="connectivity-pairwise-and-augmented-pairwise-mcmv">
+<span id="11-connectivity-pairwise-and-augmented-pairwise-mcmv"></span><h2>11. Connectivity: pairwise and augmented-pairwise MCMV<a class="headerlink" href="#connectivity-pairwise-and-augmented-pairwise-mcmv" title="Link to this heading">#</a></h2>
+<p>Functional connectivity measures whether the time courses of two regions are
+coupled, for example by coherence, phase locking or amplitude-envelope
+correlation. An inverse operator that leaks one region into another creates
+coupling that is not present, and the cancellation of correlated sources
+(Section 3) can also hide coupling that is. Leakage-free filters are therefore
+most useful for connectivity (Nunes et al. 2020).</p>
+<section id="direct-leakage-and-pw-mcmv">
+<h3>Direct leakage and PW-MCMV<a class="headerlink" href="#direct-leakage-and-pw-mcmv" title="Link to this heading">#</a></h3>
+<p>A single pair <span class="math notranslate nohighlight">\((a,b)\)</span> is reconstructed with a two-source MCMV that constrains
+<span class="math notranslate nohighlight">\(\{a,b\}\)</span>. The zero-gain condition <span class="math notranslate nohighlight">\(\mathbf{w}_a^{\mathsf T}\mathbf{g}_b=0\)</span>
+(Section 4) means that <span class="math notranslate nohighlight">\(\hat s_a\)</span> contains no copy of source <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(\hat s_b\)</span> no
+copy of <span class="math notranslate nohighlight">\(a\)</span>. The pair has no direct leakage, and its connectivity is not biased
+by spatial spread or by the mutual cancellation that reduces correlated LCMV
+estimates. Repeating this for every pair gives pairwise MCMV
+(<code class="docutils literal notranslate"><span class="pre">pairwise_mcmv_connectivity</span></code>). The reconstruction of a region differs from one
+pair to the next, because each pair uses its own two-column constraint.</p>
+</section>
+<section id="indirect-leakage-and-apw-mcmv">
+<h3>Indirect leakage and APW-MCMV<a class="headerlink" href="#indirect-leakage-and-apw-mcmv" title="Link to this heading">#</a></h3>
+<p>PW-MCMV nulls the other source of the pair, but not third regions. If <span class="math notranslate nohighlight">\(a\)</span> leaks
+into a neighbour <span class="math notranslate nohighlight">\(k\)</span> that is coupled to <span class="math notranslate nohighlight">\(b\)</span>, the leaked copy of <span class="math notranslate nohighlight">\(k\)</span> correlates
+with <span class="math notranslate nohighlight">\(\hat s_b\)</span>, and a spurious edge between <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> remains. The residual is
+measured by the leakage coefficient <span class="math notranslate nohighlight">\(\alpha_k=\mathbf{w}_a^{\mathsf T}\mathbf{g}_k\)</span>.
+For a pairwise filter it is nonzero (the indirect path), and adding <span class="math notranslate nohighlight">\(k\)</span> to the
+beamformer reduces it to machine precision through the new zero-gain row. This
+is augmented pairwise MCMV. For each pair that survives the significance test,
+up to two neighbouring regions of each source are added. They are taken from
+the regions within a 4 cm radius that have significant connections themselves,
+ranked by their number of connections. The beamformer then has an order of 2 to
+6, and the pair is estimated again (<code class="docutils literal notranslate"><span class="pre">augmented_pairwise_mcmv_connectivity</span></code>). The
+order is limited because an <span class="math notranslate nohighlight">\(n\)</span>-source filter uses <span class="math notranslate nohighlight">\(n\)</span> of its <span class="math notranslate nohighlight">\(M\)</span> degrees of
+freedom for the constraints (roughly the loss of <span class="math notranslate nohighlight">\(n\)</span> sensors), and sources in
+the same lobe are seen by far fewer than <span class="math notranslate nohighlight">\(M\)</span> sensors. The SNR therefore degrades
+well before <span class="math notranslate nohighlight">\(n=M\)</span>.</p>
+</section>
+<section id="two-requirements-of-the-paper">
+<h3>Two requirements of the paper<a class="headerlink" href="#two-requirements-of-the-paper" title="Link to this heading">#</a></h3>
+<p>The weights have to be tuned to the analysis band. In the resting-state envelope
+analyses for which APW-MCMV was designed, the sensor data are band-pass filtered
+(8 to 12 Hz in the paper) before the covariance and the filters are computed, so
+<code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">data_cov</span></code> should be band-limited. The Discussion of the paper gives
+the reason. Broadband weights stay close to optimal only where the power is
+concentrated (at low frequencies). For sources close to each other they become
+suboptimal at higher frequencies and produce spurious connectivity there, which
+a narrow-band covariance removes. The task coherence and PLV analyses in the
+paper use broadband weights with a multitaper spectral estimate instead.</p>
+<p>Connectivity on the MCMV output is computed without leakage correction. MCMV has
+already removed the leakage, and orthogonalising as well (the symmetric
+orthogonalisation baseline) would correct twice and remove the zero-lag coupling
+that MCMV is designed to keep. The defaults are therefore <code class="docutils literal notranslate"><span class="pre">orthogonalize=False</span></code>
+and a signed envelope correlation (<code class="docutils literal notranslate"><span class="pre">absolute=False</span></code>), which matches the Pearson
+correlation of envelopes in the paper.</p>
+</section>
+<section id="the-envelope-measure">
+<h3>The envelope measure<a class="headerlink" href="#the-envelope-measure" title="Link to this heading">#</a></h3>
+<p>The paper defines its amplitude-envelope correlation in two steps: “the envelopes of the signals were computed by taking
+the absolute values of the analytic Hilbert transform of the signals and then
+low-pass filtering to 0.5 Hz”, and the correlations are taken on the
+downsampled envelopes. <code class="docutils literal notranslate"><span class="pre">mne_connectivity.envelope_correlation</span></code> computes the
+Hilbert transform internally and correlates the envelopes directly, so the
+0.5 Hz low-pass cannot be applied from outside it. The envelope measure is
+therefore computed in this package (<code class="docutils literal notranslate"><span class="pre">envelope_lowpass=0.5</span></code>,
+<code class="docutils literal notranslate"><span class="pre">envelope_resample=None</span></code>), and it equals <code class="docutils literal notranslate"><span class="pre">envelope_correlation</span></code> when
+<code class="docutils literal notranslate"><span class="pre">envelope_lowpass=None</span></code>. Coherence and the phase measures are still computed by
+<code class="docutils literal notranslate"><span class="pre">mne_connectivity.spectral_connectivity_epochs</span></code>. The low-pass also determines
+whether the surrogate test below has the correct false-positive rate.</p>
+</section>
+<section id="significance">
+<h3>Significance<a class="headerlink" href="#significance" title="Link to this heading">#</a></h3>
+<p>Edges are tested against an AR(1) surrogate null (<code class="docutils literal notranslate"><span class="pre">ar1_surrogate_significance</span></code>).
+A first-order autoregressive model is fitted to each reconstructed time course,
+independent Gaussian surrogates with the same temporal smoothness are generated,
+and their connectivity is Fisher-transformed. The real edges are standardised by
+the mean and standard deviation of the null, which gives z-scores with zero mean
+and unit variance under the null (Colclough et al. 2015). These are converted to
+p-values and thresholded with a false discovery rate of 0.05. A first-order model
+captures the temporal smoothness of a reconstruction but not the slow amplitude
+fluctuation of a narrow-band signal, so the test is anticonservative if the
+envelopes still contain their fast ripple. With eight independent 9 to 11 Hz
+sources (a complete null) the test rejects 7.5% of edges at <span class="math notranslate nohighlight">\(\alpha=0.05\)</span>
+without the 0.5 Hz envelope low-pass and 0.4% with it. The null should be
+computed with the same envelope settings as the matrix under test. The default
+is <code class="docutils literal notranslate"><span class="pre">method='envelope'</span></code>, the measure the paper uses for resting-state envelope
+correlations. The spectral measures (<code class="docutils literal notranslate"><span class="pre">'coh'</span></code>, <code class="docutils literal notranslate"><span class="pre">'plv'</span></code>, <code class="docutils literal notranslate"><span class="pre">'imcoh'</span></code>, <code class="docutils literal notranslate"><span class="pre">'wpli'</span></code>) are
+also supported, but they need an epoched <code class="docutils literal notranslate"><span class="pre">reference_time_courses</span></code> of shape
+<code class="docutils literal notranslate"><span class="pre">(n_epochs,</span> <span class="pre">n_sources,</span> <span class="pre">n_times)</span></code>, because a single continuous surrogate segment
+gives no usable estimate of coherence or phase locking. An edge whose null is
+degenerate (zero or non-finite spread) is reported as not significant, with a
+warning.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="abmc-a-bayesian-beamformer-for-spike-like-sources">
+<span id="12-abmc-a-bayesian-beamformer-for-spike-like-sources"></span><h2>12. ABMC: a Bayesian beamformer for spike-like sources<a class="headerlink" href="#abmc-a-bayesian-beamformer-for-spike-like-sources" title="Link to this heading">#</a></h2>
+<p>LCMV localises by output power. This works poorly for the low-power transients
+of distinctive shape that are of interest in epilepsy, namely interictal
+epileptiform discharges (IEDs) and delayed responses (DRs) to single pulse
+electrical stimulation (SPES). ABMC (Shirani et al., 2024) has two stages.</p>
+<section id="stage-1-sparse-bayesian-learning-covariance">
+<h3>Stage 1: sparse Bayesian learning covariance<a class="headerlink" href="#stage-1-sparse-bayesian-learning-covariance" title="Link to this heading">#</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">sbl_covariance</span></code> the data are modelled as <span class="math notranslate nohighlight">\(x(t) = G s(t) + \varepsilon(t)\)</span> with <span class="math notranslate nohighlight">\(x\sim\mathcal N(0,R)\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[ R = G\,\alpha\,G^\mathsf{T} + \Lambda, \]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha=\mathrm{diag}(\alpha_1,\dots)\)</span> holds the prior variances of the
+sources (one per lead field column) and <span class="math notranslate nohighlight">\(\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_M)\)</span>
+is a diagonal sensor-noise covariance. <span class="math notranslate nohighlight">\((\alpha,\Lambda)\)</span> is fitted by type-II
+maximum likelihood, minimising <span class="math notranslate nohighlight">\(F=\mathrm{tr}(CR^{-1})+\log|R|\)</span> for the data
+covariance <span class="math notranslate nohighlight">\(C\)</span> with the convex-bounding updates</p>
+<div class="math notranslate nohighlight">
+\[ \alpha_n \leftarrow \alpha_n\sqrt{\tfrac{g_n^\mathsf{T}R^{-1}CR^{-1}g_n}{g_n^\mathsf{T}R^{-1}g_n}}, \qquad \lambda_m \leftarrow \lambda_m\sqrt{\tfrac{(R^{-1}CR^{-1})_{mm}}{(R^{-1})_{mm}}}, \]</div>
+<p>The result is a model covariance <span class="math notranslate nohighlight">\(R\)</span>. The sources are modelled as uncorrelated
+(<span class="math notranslate nohighlight">\(\alpha\)</span> is diagonal), so <span class="math notranslate nohighlight">\(R\)</span> does not contain the correlation between sources
+that makes LCMV cancel them. The fit is carried out in a noise-normalised sensor
+space. Every channel is divided by its noise standard deviation, taken from
+<code class="docutils literal notranslate"><span class="pre">noise_cov</span></code> when it is given and otherwise from the ad-hoc per-type model of MNE,
+and the scaling is undone on the returned covariance. This makes the fit
+independent of the physical units of the data. The equations of the paper are
+written for intracranial EEG with one sensor type, where an <span class="math notranslate nohighlight">\(O(1)\)</span>
+initialisation does no harm. With an MEG lead field in SI units the same
+initialisation puts <span class="math notranslate nohighlight">\(G\alpha G^\mathsf{T}\)</span> and <span class="math notranslate nohighlight">\(\Lambda\)</span> eighteen orders of
+magnitude apart, and <span class="math notranslate nohighlight">\(R\)</span> is singular in the first iteration. The normalisation
+also gives a diagonal <span class="math notranslate nohighlight">\(\Lambda\)</span> a meaning across magnetometers (T), gradiometers
+(T/m) and EEG (V). For a single sensor type it is a global scalar and has no
+effect. For a free-orientation forward the prior treats the x, y and z columns of
+a grid point as three independent scalar sources, so the fit is not invariant to
+a rotation of the source coordinate frame.</p>
+</section>
+<section id="stage-2-template-constrained-beamformer">
+<h3>Stage 2: template-constrained beamformer<a class="headerlink" href="#stage-2-template-constrained-beamformer" title="Link to this heading">#</a></h3>
+<p>For each grid point and orientation, <code class="docutils literal notranslate"><span class="pre">make_abmc</span></code> solves</p>
+<div class="math notranslate nohighlight">
+\[ \min_W \tfrac12 W^\mathsf{T} R W \quad\text{s.t.}\quad G^\mathsf{T}W=f \;\text{ and }\; \max_W (W^\mathsf{T}X\cdot u), \]</div>
+<p>This is a distortionless minimum-variance beamformer with an additional
+constraint that maximises the cross-correlation with a template. Here <span class="math notranslate nohighlight">\(u\)</span> is the
+template of the target waveform, passed in the <code class="docutils literal notranslate"><span class="pre">template</span></code> argument. In the paper
+it is an IED or DR marked by an expert, but it can be any known source waveform.
+The paper minimises the Lagrangian by gradient descent,</p>
+<div class="math notranslate nohighlight">
+\[ W(n{+}1) = W(n) - \mu\big(R W(n) - \beta_1 G - \beta_2 X u^\mathsf{T}\big), \]</div>
+<p>with <span class="math notranslate nohighlight">\(\beta_1\)</span> eliminated through the gain constraint (which the update keeps
+satisfied at every step) and <span class="math notranslate nohighlight">\(\beta_2 = P\beta_1\)</span>. The template lag <span class="math notranslate nohighlight">\(j^\ast\)</span> is
+initialised from an LCMV output and then held fixed during the descent.</p>
+</section>
+<section id="closed-form-solution">
+<h3>Closed-form solution<a class="headerlink" href="#closed-form-solution" title="Link to this heading">#</a></h3>
+<p>This implementation computes the fixed point of the descent directly. Stage 2
+works on one grid point at a time, so <span class="math notranslate nohighlight">\(g\)</span> here denotes the lead field column of
+that point (not the full matrix <span class="math notranslate nohighlight">\(G\)</span> of stage 1, and not the localiser matrix
+<span class="math notranslate nohighlight">\(\mathbf{G}\)</span> of Section 7). Setting the update to zero gives
+<span class="math notranslate nohighlight">\(Rw=(g+P\,Xu^\mathsf{T})\beta_1\)</span>, and the consistency of the <span class="math notranslate nohighlight">\(\beta_1\)</span> expression
+then forces <span class="math notranslate nohighlight">\(g^\mathsf{T}w=f\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[ \boxed{\;w^\ast = f\,\frac{R^{-1}\big(g + P\,Xu^\mathsf{T}\big)}{g^\mathsf{T}R^{-1}\big(g + P\,Xu^\mathsf{T}\big)}\;} \]</div>
+<p>This is the estimator to which the iteration converges (the relative step of
+the descent evaluated at <span class="math notranslate nohighlight">\(w^\ast\)</span> is about <span class="math notranslate nohighlight">\(2\times10^{-12}\)</span>), and it needs no
+tuning. On a real gradiometer covariance the descent needed several thousand
+steps, and its stopping rule, which looks at the size of the step, reported
+convergence while the weights were still about 40% away from <span class="math notranslate nohighlight">\(W^\ast\)</span>. The
+localised peak was then about 9 cm from that of the fixed point. In the closed
+form there is no step size, iteration count or tolerance to set, and <code class="docutils literal notranslate"><span class="pre">reg</span></code>
+regularises <span class="math notranslate nohighlight">\(R\)</span> in the same way as in <code class="docutils literal notranslate"><span class="pre">make_lcmv</span></code> and <code class="docutils literal notranslate"><span class="pre">make_mcmv</span></code>.</p>
+</section>
+<section id="read-out">
+<h3>Read-out<a class="headerlink" href="#read-out" title="Link to this heading">#</a></h3>
+<p>As in the paper, the source is localised at the maximum cross-correlation
+between the beamformer output and the template,
+<span class="math notranslate nohighlight">\(|\mathrm{corr}(W^\mathsf{T}X,\,u_{j^\ast})|\)</span>, maximised over orientation. This
+is the grid location whose output best matches the template at the best lag
+(LCMV localises on output power instead). The same correlation selects the
+orientation at each grid point. The output variance <span class="math notranslate nohighlight">\(\tfrac12 W^\mathsf{T}RW\)</span> is
+the quantity the beamformer minimises and is not used as the localiser. It is
+returned for each grid point as a diagnostic, and the scan does not use it.</p>
+<p>The paper fixes one lag <span class="math notranslate nohighlight">\(j^\ast\)</span> per grid point (this reading was confirmed).
+Here a separate lag is fixed for each lead field column, that is, for each grid
+point and each orientation. This is the same as the paper for a
+fixed-orientation forward, which has one column per grid point, and an extension
+for a free-orientation forward. The extension follows from the structure of the
+scan. The three columns of a grid point are initialised and evaluated
+separately, and the orientation is chosen only afterwards from the template
+match, so before that there is no single output at a grid point to which the
+template could be aligned. The difference has an effect in practice. On a
+93-point free-orientation sphere fixture no grid point had the same lag for all
+three orientations, and <code class="docutils literal notranslate"><span class="pre">ABMCResult.lag</span></code> reports the lag of the selected
+orientation at each grid point.</p>
+<p>The ratio <span class="math notranslate nohighlight">\(P\)</span> sets the balance between the two constraints. If it is too small
+the template term vanishes and the result is a plain LCMV. If it is too large the
+weights diverge (the non-convergence regime of the paper), and ABMC reports the
+fraction of columns for which this happens. For <span class="math notranslate nohighlight">\(P\)</span> to have this meaning it has
+to be dimensionless. <span class="math notranslate nohighlight">\(g_n^\mathsf{T}g_n\)</span> has the units of the squared forward
+model, while <span class="math notranslate nohighlight">\(g_n^\mathsf{T}c_n\)</span>, with <span class="math notranslate nohighlight">\(c_n = Xu_{j^\ast}^\mathsf{T}\)</span>, has units
+of data times template, so each <span class="math notranslate nohighlight">\(c_n\)</span> is first rescaled to the norm of its lead
+field column. Without this rescaling <span class="math notranslate nohighlight">\(P\,g^\mathsf{T}c/g^\mathsf{T}g\)</span> is of the
+order of <span class="math notranslate nohighlight">\(10^{-10}\)</span> to <span class="math notranslate nohighlight">\(10^{-9}\)</span> on MEG in SI units at <span class="math notranslate nohighlight">\(P\sim0.01\)</span> to <span class="math notranslate nohighlight">\(0.1\)</span>
+(measured on the <code class="docutils literal notranslate"><span class="pre">sample</span></code> gradiometers, where the median of the unscaled
+<span class="math notranslate nohighlight">\(|g^\mathsf{T}c|/g^\mathsf{T}g\)</span> is about <span class="math notranslate nohighlight">\(2\times10^{-8}\)</span>), and the second
+constraint of the paper has no effect. With the rescaling, <span class="math notranslate nohighlight">\(P\sim0.01\)</span> to <span class="math notranslate nohighlight">\(0.1\)</span>
+gives the template a visible but smaller weight than the gain constraint,
+whatever the units. A warning is issued if the coupling is too small for the
+constraint to have any effect.</p>
+</section>
+<section id="multiple-templates">
+<h3>Multiple templates<a class="headerlink" href="#multiple-templates" title="Link to this heading">#</a></h3>
+<p>The paper matches several templates marked by an expert in each patient.
+<code class="docutils literal notranslate"><span class="pre">make_abmc_dictionary</span></code> runs the ABMC scan for a dictionary of templates in one
+call. The SBL covariance depends only on the data, so it is estimated once and
+reused for every template.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="auto_examples/plot_fem_head_model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Beamforming EEG on a finite-element head model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tuning.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Parameter tuning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-measurement-model">1. The measurement model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-spatial-filter-and-the-lcmv-solution">2. The spatial filter, and the LCMV solution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signal-cancellation-with-correlated-sources">3. Signal cancellation with correlated sources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mcmv-the-joint-constraint">4. MCMV: the joint constraint</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whitening-and-why-mixed-sensor-types-need-it">5. Whitening, and why mixed sensor types need it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weight-normalisation">6. Weight normalisation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-scanning-localisers-mai-mpz-mer-and-rmer">7. The scanning localisers: MAI, MPZ, MER and rMER</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-driven-orientation-in-closed-form">8. Data-driven orientation in closed form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-sequential-source-search">9. The sequential source search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recipsiicos-cleaning-the-covariance">10. ReciPSIICOS: cleaning the covariance</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-vectorised-covariance">The vectorised covariance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-working-space">The working space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-projector">Building the projector</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-the-projector">Applying the projector</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-beamformer-in-the-working-space">Solving the beamformer in the working space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-rank-k">Choosing the rank <span class="math notranslate nohighlight">\(K\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-data">Real data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connectivity-pairwise-and-augmented-pairwise-mcmv">11. Connectivity: pairwise and augmented-pairwise MCMV</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-leakage-and-pw-mcmv">Direct leakage and PW-MCMV</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indirect-leakage-and-apw-mcmv">Indirect leakage and APW-MCMV</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-requirements-of-the-paper">Two requirements of the paper</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-envelope-measure">The envelope measure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#significance">Significance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abmc-a-bayesian-beamformer-for-spike-like-sources">12. ABMC: a Bayesian beamformer for spike-like sources</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-1-sparse-bayesian-learning-covariance">Stage 1: sparse Bayesian learning covariance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-2-template-constrained-beamformer">Stage 2: template-constrained beamformer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-form-solution">Closed-form solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-out">Read-out</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-templates">Multiple templates</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/background.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sepehr Shirani, Muzhi Wang and Jade Serfaty.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

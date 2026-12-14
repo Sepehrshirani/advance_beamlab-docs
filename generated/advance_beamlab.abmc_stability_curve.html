@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>advance_beamlab.abmc_stability_curve &#8212; Advance Beam Lab 0.1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0f6922ae" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/advance_beamlab.abmc_stability_curve';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="advance_beamlab.ABMCResult" href="advance_beamlab.ABMCResult.html" />
+    <link rel="prev" title="advance_beamlab.make_abmc_dictionary" href="advance_beamlab.make_abmc_dictionary.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Advance Beam Lab 0.1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background.html">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tuning.html">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../choosing.html">
+    Which method should I use?
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../panel.html">
+    Interactive panel
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background.html">
+    Mathematical background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tuning.html">
+    Parameter tuning
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Sepehrshirani/advance_beamlab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mne.tools" title="MNE-Python" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-brain fa-lg" aria-hidden="true"></i><span class="visually-hidden">MNE-Python</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_mcmv.html">advance_beamlab.make_mcmv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.apply_mcmv.html">advance_beamlab.apply_mcmv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.apply_mcmv_cov.html">advance_beamlab.apply_mcmv_cov</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.MCMVBeamformer.html">advance_beamlab.MCMVBeamformer</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.localizer_value.html">advance_beamlab.localizer_value</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.optimal_orientation.html">advance_beamlab.optimal_orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.scan_mcmv.html">advance_beamlab.scan_mcmv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.MCMVScanResult.html">advance_beamlab.MCMVScanResult</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_recipsiicos_cov.html">advance_beamlab.make_recipsiicos_cov</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_recipsiicos_lcmv.html">advance_beamlab.make_recipsiicos_lcmv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.recipsiicos_rank_curve.html">advance_beamlab.recipsiicos_rank_curve</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.reconstruct_pairwise_mcmv.html">advance_beamlab.reconstruct_pairwise_mcmv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.pairwise_mcmv_connectivity.html">advance_beamlab.pairwise_mcmv_connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.augmented_pairwise_mcmv_connectivity.html">advance_beamlab.augmented_pairwise_mcmv_connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ar1_surrogate_significance.html">advance_beamlab.ar1_surrogate_significance</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.sbl_covariance.html">advance_beamlab.sbl_covariance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_abmc.html">advance_beamlab.make_abmc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_abmc_dictionary.html">advance_beamlab.make_abmc_dictionary</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">advance_beamlab.abmc_stability_curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ABMCResult.html">advance_beamlab.ABMCResult</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.fetch_ny_head.html">advance_beamlab.fetch_ny_head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.read_ny_head_forward.html">advance_beamlab.read_ny_head_forward</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ny_head_montage.html">advance_beamlab.ny_head_montage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.make_ny_head_info.html">advance_beamlab.make_ny_head_info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ny_head_scalp.html">advance_beamlab.ny_head_scalp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ny_head_plot_indices.html">advance_beamlab.ny_head_plot_indices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ny_head_picks.html">advance_beamlab.ny_head_picks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.power_image.html">advance_beamlab.power_image</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.estimate_rank.html">advance_beamlab.estimate_rank</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.rank_spectrum.html">advance_beamlab.rank_spectrum</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.permutation_image_test.html">advance_beamlab.permutation_image_test</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.constraint_demo.html">advance_beamlab.constraint_demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.constraint_explorer.html">advance_beamlab.constraint_explorer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.ConstraintDemo.html">advance_beamlab.ConstraintDemo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.evoked_demo.html">advance_beamlab.evoked_demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.evoked_sources.html">advance_beamlab.evoked_sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.EvokedDemo.html">advance_beamlab.EvokedDemo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advance_beamlab.resolve_template.html">advance_beamlab.resolve_template</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">advance_beamlab.abmc_stability_curve</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="advance-beamlab-abmc-stability-curve">
+<h1>advance_beamlab.abmc_stability_curve<a class="headerlink" href="#advance-beamlab-abmc-stability-curve" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="advance_beamlab.abmc_stability_curve">
+<span class="sig-prename descclassname"><span class="pre">advance_beamlab.</span></span><span class="sig-name descname"><span class="pre">abmc_stability_curve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">template</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_cov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0001,</span> <span class="pre">10000.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_coarse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_optimal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#advance_beamlab.abmc_stability_curve" title="Link to this definition">#</a></dt>
+<dd><p>Select the template-constraint trade-off <span class="math notranslate nohighlight">\(P\)</span> by its stability.</p>
+<p>Shirani et al. (2024) <a class="footnote-reference brackets" href="#footcite-shirani2024" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> state that <span class="math notranslate nohighlight">\(P\)</span> “is
+empirically adjusted” and report no value for it. The useful setting depends on
+the recording, and the paper’s own data are 20-32 subdural contacts, a different
+regime from a whole-head MEG array. This function makes the adjustment on the
+data passed to it, in two steps, and solves every value of <span class="math notranslate nohighlight">\(P\)</span> with the
+closed-form solver of <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+<p>First, <span class="math notranslate nohighlight">\(P\)</span> is swept logarithmically over <code class="docutils literal notranslate"><span class="pre">P_range</span></code> at <code class="docutils literal notranslate"><span class="pre">n_coarse</span></code>
+values. Each value gives three quantities: the coupling
+<span class="math notranslate nohighlight">\(\max_n |P\,g_n^\mathsf{T}c_n / g_n^\mathsf{T}g_n|\)</span>, the fraction of grid
+columns whose weights have blown up (as <code class="docutils literal notranslate"><span class="pre">ABMCResult.blowup_fraction</span></code>), and the
+grid index of the localiser peak. A value is viable when the coupling is at
+least 1e-6 (below it the template constraint is inert and ABMC reduces to a plain
+LCMV), when the blow-up fraction is at most 0.05 (above it the solution is in the
+paper’s non-convergence regime at large <span class="math notranslate nohighlight">\(P\)</span>), and when <span class="math notranslate nohighlight">\(P\)</span> is below
+<code class="docutils literal notranslate"><span class="pre">ABMCResult.critical_p</span></code>. The third condition excludes the
+<span class="math notranslate nohighlight">\(P\to\infty\)</span> limit <span class="math notranslate nohighlight">\(f R^{-1}c / (g^\mathsf{T}R^{-1}c)\)</span>, whose peak
+stays fixed over decades of <span class="math notranslate nohighlight">\(P\)</span> without any weight blowing up, so that it
+would otherwise pass for a plateau.</p>
+<p>Second, the plateau is the longest run of consecutive viable values over which
+the peak does not move. If <code class="docutils literal notranslate"><span class="pre">n_refine</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, the interval between the coarse
+values on either side of the plateau is sampled again at <code class="docutils literal notranslate"><span class="pre">n_refine</span></code> values. If
+the longest viable run of that finer sweep has the same peak, the geometric
+centre of that run is returned, and otherwise the geometric centre of the coarse
+plateau. A <code class="docutils literal notranslate"><span class="pre">RuntimeWarning</span></code> is raised when the plateau is a single coarse
+value, and when no value is viable, in which case the geometric centre of
+<code class="docutils literal notranslate"><span class="pre">P_range</span></code> is returned.</p>
+<p>The selection is by stability and not by score. The constraint is built from the
+data and the template, so the template match depends on the <span class="math notranslate nohighlight">\(P\)</span> being
+chosen, whether or not the location is right. Choosing the <span class="math notranslate nohighlight">\(P\)</span> that
+maximises it would therefore be circular. The match is also not monotone in
+<span class="math notranslate nohighlight">\(P\)</span> (see Notes). A plateau over which the answer does not change is
+evidence about the data, and the maximum of a self-referential score is not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>info</strong><span class="classifier">instance of mne.Info</span></dt><dd><p>Measurement info, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>forward</strong><span class="classifier">instance of mne.Forward</span></dt><dd><p>Forward solution, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>data</strong><span class="classifier">instance of mne.Evoked | instance of mne.io.Raw | ndarray</span></dt><dd><p>The sensor data segment, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>template</strong><span class="classifier">ndarray, shape (n_times,)</span></dt><dd><p>The waveform of the target source, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>cov</strong><span class="classifier">instance of mne.Covariance | None</span></dt><dd><p>Covariance for the beamformer. <code class="docutils literal notranslate"><span class="pre">None</span></code> estimates it once with
+<a class="reference internal" href="advance_beamlab.sbl_covariance.html#advance_beamlab.sbl_covariance" title="advance_beamlab.sbl_covariance"><code class="xref py py-func docutils literal notranslate"><span class="pre">sbl_covariance()</span></code></a> and reuses it for every <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd>
+<dt><strong>noise_cov</strong><span class="classifier">instance of mne.Covariance | None</span></dt><dd><p>Noise covariance, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>P_range</strong><span class="classifier">tuple of float</span></dt><dd><p>Inclusive <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> bounds of the logarithmic sweep, with
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">low</span> <span class="pre">&lt;</span> <span class="pre">high</span></code> (default <code class="docutils literal notranslate"><span class="pre">(1e-4,</span> <span class="pre">1e4)</span></code>). <code class="docutils literal notranslate"><span class="pre">low</span></code> affects the result.
+When the peak is stable all the way down to it, the plateau begins there and
+the selected <span class="math notranslate nohighlight">\(P\)</span> moves with it (see Notes).</p>
+</dd>
+<dt><strong>n_coarse</strong><span class="classifier">int</span></dt><dd><p>Number of values in the coarse sweep, at least 3 (default 17).</p>
+</dd>
+<dt><strong>n_refine</strong><span class="classifier">int</span></dt><dd><p>Number of values in the refinement sweep (default 9). <code class="docutils literal notranslate"><span class="pre">0</span></code> skips the
+refinement and returns the centre of the coarse plateau.</p>
+</dd>
+<dt><strong>reg</strong><span class="classifier">float</span></dt><dd><p>Diagonal loading, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>f</strong><span class="classifier">float</span></dt><dd><p>Distortionless gain, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>max_lag</strong><span class="classifier">int | None</span></dt><dd><p>Template-lag search window, as for <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>.</p>
+</dd>
+<dt><strong>return_optimal</strong><span class="classifier">bool</span></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, also return the selected <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd>
+<dt><strong>verbose</strong><span class="classifier">bool | str | int | None</span></dt><dd><p>Control verbosity of the logging output. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, use the default
+verbosity level. See the <a class="reference external" href="https://docs.python.org/3/tutorial/stdlib2.html#tut-logging" title="(in Python v3.15)"><span class="xref std std-ref">logging documentation</span></a> and
+<a class="reference external" href="https://mne.tools/stable/generated/mne.verbose.html#mne.verbose" title="(in MNE v1.13)"><code class="xref py py-func docutils literal notranslate"><span class="pre">mne.verbose()</span></code></a> for details. Should only be passed as a keyword
+argument.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>p_values</strong><span class="classifier">ndarray, shape (n_points,)</span></dt><dd><p>The values of <span class="math notranslate nohighlight">\(P\)</span> evaluated, in ascending order, with the coarse and
+refinement values merged and repeats removed.</p>
+</dd>
+<dt><strong>peak</strong><span class="classifier">ndarray of int, shape (n_points,)</span></dt><dd><p>Grid index of the localiser peak at each <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd>
+<dt><strong>template_match</strong><span class="classifier">ndarray, shape (n_points,)</span></dt><dd><p>Peak template-match value at each <span class="math notranslate nohighlight">\(P\)</span>. It is reported for inspection
+and is not the selection criterion.</p>
+</dd>
+<dt><strong>blowup</strong><span class="classifier">ndarray, shape (n_points,)</span></dt><dd><p>Fraction of grid columns whose weights blew up at each <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd>
+<dt><strong>coupling</strong><span class="classifier">ndarray, shape (n_points,)</span></dt><dd><p>The coupling <span class="math notranslate nohighlight">\(\max_n |P\,g_n^\mathsf{T}c_n / g_n^\mathsf{T}g_n|\)</span> at
+each <span class="math notranslate nohighlight">\(P\)</span>.</p>
+</dd>
+<dt><strong>p_opt</strong><span class="classifier">float</span></dt><dd><p>The selected <span class="math notranslate nohighlight">\(P\)</span>, returned only if <code class="docutils literal notranslate"><span class="pre">return_optimal</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_abmc</span></code></a></dt><dd><p>Pass <code class="docutils literal notranslate"><span class="pre">P='auto'</span></code> to use this selection directly.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The coupling test at the lower end of the sweep is numerical. It rejects a
+<span class="math notranslate nohighlight">\(P\)</span> at which the constraint has vanished into round-off, at the same
+threshold as the “numerically inert” warning of <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a>, and does not
+test whether the constraint changes the result. Each constraint column has the
+norm of its leadfield column, so the coupling equals <span class="math notranslate nohighlight">\(P\)</span> times the largest
+<span class="math notranslate nohighlight">\(|\cos(g_n, c_n)|\)</span> over the grid, and on the default <code class="docutils literal notranslate"><span class="pre">P_range</span></code> the test
+can fail only if every <span class="math notranslate nohighlight">\(|\cos(g_n, c_n)|\)</span> is below 0.01. In practice it
+does not fire there: at <span class="math notranslate nohighlight">\(P=10^{-4}\)</span> the coupling is already of order
+<span class="math notranslate nohighlight">\(10^{-4}\)</span>, some ninety times the threshold. The <span class="math notranslate nohighlight">\(P\to 0\)</span> limit is
+exactly an LCMV beamformer, so wherever LCMV already peaks where ABMC does, the
+peak is stable from the bottom of the sweep upwards and the plateau starts there.
+The returned <span class="math notranslate nohighlight">\(P\)</span>, the geometric centre of the plateau, then depends on
+<code class="docutils literal notranslate"><span class="pre">P_range[0]</span></code> as much as on the data. On the eight-source spherical-EEG fixture
+of <code class="docutils literal notranslate"><span class="pre">examples/plot_abmc_localization.py</span></code> the selection had a median of 0.0075
+on the default range, 0.0013 with the range extended down to <span class="math notranslate nohighlight">\(10^{-6}\)</span>,
+and 0.081 with it started at <span class="math notranslate nohighlight">\(10^{-2}\)</span>, on identical data. At the
+selection on the default range, the constraint moved the weights by only 0.4 to
+1.1 per cent away from the <span class="math notranslate nohighlight">\(P\to 0\)</span> limit.</p>
+<p>This is a limitation and not a failure. The localisation was the same to the
+grid resolution at every one of these settings (mean peak error 0.85 cm
+throughout), which is what a plateau is meant to show, and it is why the
+threshold is left where it is. The returned <span class="math notranslate nohighlight">\(P\)</span> is a setting at which the
+answer is already stable, not necessarily one at which the template constraint
+changes the weights appreciably. For the latter, start the sweep at the lower end
+of the range that <a class="reference internal" href="advance_beamlab.make_abmc.html#advance_beamlab.make_abmc" title="advance_beamlab.make_abmc"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_abmc()</span></code></a> recommends, <code class="docutils literal notranslate"><span class="pre">P_range=(0.01,</span> <span class="pre">1e4)</span></code>. On the
+same fixture this selects 0.037 to 0.096, where the weights differ from those of
+LCMV by 4 to 11 per cent, with no loss of accuracy.</p>
+<p>The peak template match is not monotone in <span class="math notranslate nohighlight">\(P\)</span>, and nothing in the solver
+makes it so. Each column’s output is a fixed combination
+<span class="math notranslate nohighlight">\((R^{-1}g + P\,R^{-1}c)^\mathsf{T}X\)</span>, whose correlation with the template
+can fall as well as rise along <span class="math notranslate nohighlight">\(P\)</span>. It was measured over the default
+<code class="docutils literal notranslate"><span class="pre">P_range</span></code> at 801 values, on the fixtures of <code class="docutils literal notranslate"><span class="pre">tests/test_abmc.py</span></code> (ten seeds
+each) and on the eight segments of <code class="docutils literal notranslate"><span class="pre">examples/plot_abmc_localization.py</span></code>, 148
+curves in all. The match never decreased up to <span class="math notranslate nohighlight">\(P = 0.1\)</span> in 137 of them,
+and up to <span class="math notranslate nohighlight">\(P = 1\)</span> in 54. With the default Stage-1 covariance it reached its
+maximum at <span class="math notranslate nohighlight">\(P\)</span> of 8.5 or below (1.4 to 8.5 on the example) and fell beyond
+it, by up to 0.08 on the spherical-EEG fixtures and up to 0.40 on a surface MEG
+fixture. With a sample covariance passed as <code class="docutils literal notranslate"><span class="pre">cov</span></code> it kept rising to above
+<span class="math notranslate nohighlight">\(P = 100\)</span>.</p>
+<p>The upper end of the sweep follows from the descent. Eliminating
+<span class="math notranslate nohighlight">\(\beta_1\)</span> from Eq. 17 with Eq. 19 leaves an affine recursion whose linear
+part is <span class="math notranslate nohighlight">\(\Pi(I - \mu R)\)</span>, with
+<span class="math notranslate nohighlight">\(\Pi = I - d g^\mathsf{T}/(g^\mathsf{T}d)\)</span> an oblique projector and
+<span class="math notranslate nohighlight">\(d = g + Pc\)</span>. The obliquity, and hence the norm of <span class="math notranslate nohighlight">\(\Pi\)</span>, grows as
+<span class="math notranslate nohighlight">\(g^\mathsf{T}d = g^\mathsf{T}g + P\,g^\mathsf{T}c\)</span> shrinks. Wherever
+<span class="math notranslate nohighlight">\(g^\mathsf{T}c &lt; 0\)</span> there is therefore a <span class="math notranslate nohighlight">\(P\)</span> at which
+<span class="math notranslate nohighlight">\(g^\mathsf{T}d\)</span> vanishes and the oblique projector is undefined, and the
+smallest such <span class="math notranslate nohighlight">\(P\)</span> over the grid is reported as <code class="docutils literal notranslate"><span class="pre">ABMCResult.critical_p</span></code>.
+This pole of the constraint’s denominator is an upper bound on the “threshold
+for each segment” that the paper reports without derivation, and not that
+threshold itself. The spectral radius <span class="math notranslate nohighlight">\(\rho(\Pi(I - \mu R))\)</span> of the
+descent can reach one before the denominator reaches zero, so the iteration may
+already diverge below <code class="docutils literal notranslate"><span class="pre">critical_p</span></code>. The pole is also specific to the iterative
+descent. The default <code class="docutils literal notranslate"><span class="pre">method='closed-form'</span></code> solver has its own pole, at the
+smallest <span class="math notranslate nohighlight">\(P\)</span> with <span class="math notranslate nohighlight">\(g^\mathsf{T}R^{-1}g + P\,g^\mathsf{T}R^{-1}c = 0\)</span>,
+which the two solvers do not share. <code class="docutils literal notranslate"><span class="pre">critical_p</span></code> bounds the sweep from above
+but does not mark where the answer stops being trustworthy. The peak can move
+well below it, which is why the viable range has to be found for each dataset.</p>
+<p class="rubric">References</p>
+<div class="docutils container" id="id2">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-shirani2024" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Sepehr Shirani, Bahman Abdi-Sargezeh, Antonio Valentin, Gonzalo Alarcon, Jordan Bird, and Saeid Sanei. Do interictal epileptiform discharges and brain responses to electrical stimulation come from the same location? An advanced source localization solution. <em>IEEE Transactions on Biomedical Engineering</em>, 71(9):2771–2780, 2024. <a class="reference external" href="https://doi.org/10.1109/TBME.2024.3392603">doi:10.1109/TBME.2024.3392603</a>.</p>
+</aside>
+</aside>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="advance_beamlab.make_abmc_dictionary.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">advance_beamlab.make_abmc_dictionary</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="advance_beamlab.ABMCResult.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">advance_beamlab.ABMCResult</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advance_beamlab.abmc_stability_curve"><code class="docutils literal notranslate"><span class="pre">abmc_stability_curve()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/generated/advance_beamlab.abmc_stability_curve.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sepehr Shirani, Muzhi Wang and Jade Serfaty.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,222 @@
+:orphan:
+
+.. _examples-gallery:
+
+Examples
+========
+
+These examples run the advance_beamlab beamformers from data to result. Several
+use the MNE ``sample`` dataset, which is downloaded on the first run by
+:func:`mne.datasets.sample.data_path`, and apply a beamformer to real MEG data.
+Three are simulations that need no download (MCMV on correlated sources, ABMC
+localisation and the sequential MCMV search). The connectivity example is also
+simulated, but its last section uses the ``sample`` dataset, and the New York
+Head example downloads the 678 MB model and ``fsaverage``. The simulations show,
+under controlled conditions, the cancellation of correlated sources that MCMV
+prevents and the signal leakage that pairwise and augmented pairwise MCMV remove
+from connectivity estimates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two sources with correlated time courses are the standard failure case of the LCMV beamformer. LCMV minimises the output power under a unit-gain constraint, so a second source correlated with the target allows the filter to place a null that cancels the target itself. The recovered amplitude of a source falls by a factor of \sqrt{1 - \rho^2} (its power by 1 - \rho^2) as its correlation \rho with the other source approaches one. At \rho = 0.95 more than 90% of the power is lost.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_mcmv_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_mcmv_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MCMV versus LCMV for correlated sources: a simulation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The other MCMV examples reconstruct sources at known locations. This example searches for the sources.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_mcmv_source_discovery_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_mcmv_source_discovery`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Discovering correlated sources with an MCMV scan</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single-source LCMV reconstructs each location with its own filter. When two sources are correlated in time, as the left and right auditory cortices are during binaural stimulation, each filter treats the other source as interference and partly nulls it. The recovered time courses are then attenuated, and each contains part of the other.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_mcmv_auditory_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_mcmv_auditory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MCMV joint reconstruction of correlated MEG sources</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An LCMV beamformer minimises the output power under a unit-gain constraint. When two sources are correlated, the filter can lower its output power by passing a scaled copy of the other source, which cancels the target it should pass. The recovered amplitude falls as the correlation rises.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_recipsiicos_simulation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_recipsiicos_simulation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ReciPSIICOS and LCMV with increasing source correlation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Correlated bilateral sources are a well-known failure case of the LCMV beamformer. LCMV minimises the output power under a unit-gain constraint, so two synchronous sources allow it to place a null that cancels them. ReciPSIICOS modifies the data covariance by projecting out the cross-product (coupling) subspace, so that an ordinary LCMV no longer cancels them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_recipsiicos_auditory_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_recipsiicos_auditory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ReciPSIICOS beamforming of bilateral auditory responses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Functional connectivity estimates are confounded by the spatial spread of the inverse operator. A beamformer that leaks one region into another creates coupling that does not exist. This example shows on a controlled simulation how pairwise MCMV (PW-MCMV) and augmented pairwise MCMV (APW-MCMV) remove this confound, following Nunes et al. (2020).">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_apw_mcmv_connectivity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_apw_mcmv_connectivity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Connectivity without leakage: pairwise and augmented MCMV</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The adaptive Bayesian beamformer with multiple constraints (ABMC) is designed for low-power, spike-like sources that a power-based beamformer localises poorly, such as interictal epileptiform discharges and delayed responses to stimulation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_abmc_localization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_abmc_localization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ABMC: localising spike-like sources</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The other ABMC examples in this package are simulations, in which a method meets its own assumptions by design. This example runs ABMC Shirani2024 on real MEG, the auditory response of the MNE sample dataset, and reports the result whether it favours the method or not.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_abmc_auditory_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_abmc_auditory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ABMC on a real recording and the limits it shows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every forward solution with realistic geometry that MNE-Python can compute uses the boundary element method (BEM), with nested, closed, homogeneous surfaces for the scalp, the outer skull and the inner skull. MNE-Python also offers an analytic concentric-sphere model, which several other examples in this gallery use, but it does not have a realistic geometry either. A BEM cannot represent the cerebrospinal fluid or the openings at the orbits and the auditory meatus. For EEG these omissions bias the forward field, because the current has to pass through these tissues to reach the electrodes. The finite element method (FEM) divides the whole head volume into tetrahedra, each with its own conductivity. MNE-Python has no FEM solver.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_fem_head_model_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_fem_head_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beamforming EEG on a finite-element head model</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/plot_mcmv_simulation
+   /auto_examples/plot_mcmv_source_discovery
+   /auto_examples/plot_mcmv_auditory
+   /auto_examples/plot_recipsiicos_simulation
+   /auto_examples/plot_recipsiicos_auditory
+   /auto_examples/plot_apw_mcmv_connectivity
+   /auto_examples/plot_abmc_localization
+   /auto_examples/plot_abmc_auditory
+   /auto_examples/plot_fem_head_model
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

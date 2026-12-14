@@ -1,0 +1,67 @@
+:html_theme.sidebar_secondary.remove: true
+
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :end-before: <!-- doc-split: background -->
+
+Where to go next
+================
+
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: Which method should I use?
+      :link: choosing
+      :link-type: doc
+
+      A guide to choosing a method from the data you have, with the evidence
+      this package gives for each method and the cases in which a plain LCMV
+      is the better choice.
+
+   .. grid-item-card:: Interactive panel
+      :link: panel
+      :link-type: doc
+
+      Place one, two or three sources on a cortex, choose a rhythm and their
+      correlation, and compare the constraint tables. The off-diagonal gain of
+      LCMV grows with the correlation and the amplitude falls with it, while
+      that of MCMV stays at zero.
+
+   .. grid-item-card:: Examples
+      :link: auto_examples/index
+      :link-type: doc
+
+      Nine worked examples, from simulations of correlated sources to real MEG
+      recordings and a finite-element EEG head model. Each figure is produced by
+      the code on its page.
+
+   .. grid-item-card:: Mathematical background
+      :link: background
+      :link-type: doc
+
+      The equations of each method derived from first principles, so that the
+      methods can be understood and tuned without the original papers.
+
+   .. grid-item-card:: Parameter tuning
+      :link: tuning
+      :link-type: doc
+
+      What each parameter controls and the effect of changing it, for each
+      algorithm.
+
+   .. grid-item-card:: API reference
+      :link: api
+      :link-type: doc
+
+      The public functions and classes, documented from their docstrings.
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+
+   Which method should I use? <choosing>
+   Interactive panel <panel>
+   Examples <auto_examples/index>
+   Mathematical background <background>
+   Parameter tuning <tuning>
+   API reference <api>

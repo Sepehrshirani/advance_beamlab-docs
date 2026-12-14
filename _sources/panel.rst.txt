@@ -1,0 +1,581 @@
+.. _constraint-panel:
+
+Interactive panel
+=================
+
+An LCMV filter for source :math:`i` minimises the output power subject to
+:math:`\mathbf{w}_i^{\mathsf T}\mathbf{g}_i = 1`. The constraint fixes one
+number. It places no condition on :math:`\mathbf{w}_i^{\mathsf T}\mathbf{g}_j`,
+the gain of the same filter at another source, and this free term is the cause
+of the errors with correlated sources.
+
+The panel on this page shows the effect directly. Sources are placed on a cortex,
+their correlation and type of activity are chosen, and the table of
+:math:`\mathbf{w}_i^{\mathsf T}\mathbf{g}_j` values of the resulting filter is
+displayed.
+
+Start with LCMV and the correlation at zero. The off-diagonal entry is close to
+zero, because with nothing to cancel the filter gains nothing by moving it. As
+the correlation is increased, the off-diagonal becomes strongly negative and the
+recovered amplitude falls with it. This large negative gain is the correct
+solution of the problem LCMV solves, since subtracting a correlated source is an
+efficient way to minimise the output power. The filter does what it was asked to
+do, which is not what the analysis needs.
+
+Then switch to MCMV and leave everything else unchanged. The off-diagonal is held
+at zero, because MCMV constrains the whole table to the identity and not only
+one diagonal entry, and the amplitude no longer changes with the correlation.
+The clearest comparison on the page is between these two methods at high
+correlation.
+
+ReciPSIICOS and ABMC work differently, and the table shows how. ReciPSIICOS does
+not change the constraint. It modifies the covariance from which the filter is
+built, so that less correlation is available for cancellation. ABMC keeps the
+distortionless constraint as well, and its diagonal is exactly 1.000000 in every
+configuration of the panel. Its off-diagonal is small because it uses a sparse
+Bayesian estimate of the covariance in place of the sample covariance. The
+template term changes the weights only slightly and is not a second constraint.
+Over the whole grid the median magnitude of its off-diagonal is 0.03, against
+0.29 for LCMV and 0.18 for ReciPSIICOS, and MCMV is exactly zero by
+construction. Both methods leave a visible pattern in the table.
+
+The panel opens with the problem each method solves, the size of each quantity
+at the current settings, and a note on the head model in use and its cost. The
+sizes are given because the equations do not state them. With a
+fixed-orientation model the lead field of one point is a single column of 203
+values, not three, and the constraint table has as many rows as there are
+sources.
+
+The table of sizes has two parts, and the second depends on the method. The
+first part lists what all four methods share: the recording, the covariance, the
+lead fields, the filters and the reconstruction. The second lists what the
+selected method adds, which is where the methods differ. For MCMV it gives the
+:math:`n \times n` matrix that is inverted, whose conditioning fails when two
+sources are too close to be separated. For ReciPSIICOS it gives the size of the
+space in which the projection is made. This is the space of vectorised
+covariances, neither the sensor space nor the source space, with :math:`q^2`
+dimensions for :math:`q` virtual sensors and a projector of
+:math:`q^2 \times q^2`. It is the largest array on the page, and the reason the
+method reduces 203 channels to a few tens of virtual sensors first. For ABMC it
+gives the template, the lag search at each point, the trade-off :math:`P`, the
+multiplier, and the iteration counts of the sparse Bayesian covariance and of
+the gradient descent that the closed form replaces. All of these numbers are
+written by the build from the functions themselves, so they stay consistent with
+the code.
+
+Two terms in the table are explained below it. A constrained source is one that
+the method has been told about and for which it writes an equation. This is what
+separates the first two methods. LCMV builds one filter per source, each
+informed only of its own location, while MCMV builds one system that covers all
+of them. Fixed or free orientation decides whether a point contributes one lead
+field column or three, which changes the size of every later array. A fixed
+orientation suits the case where the cortical normal is a trusted physiological
+assumption, and a free one the case where it is not, as for a volume source,
+which has no normal.
+
+The difference between the methods is small in the equations. LCMV minimises
+:math:`\mathbf{w}_1^{\mathsf T}\mathbf{R}\,\mathbf{w}_1` subject to one scalar
+equation. MCMV minimises
+:math:`\operatorname{tr}(\mathbf{W}^{\mathsf T}\mathbf{R}\,\mathbf{W})` subject
+to :math:`\mathbf{W}^{\mathsf T}\mathbf{G} = \mathbf{I}`, the same objective with
+the rest of the table fixed. ReciPSIICOS keeps the single constraint of LCMV and
+replaces :math:`\mathbf{R}` with a projected :math:`\tilde{\mathbf{R}}`. ABMC
+keeps the distortionless constraint and adds a reward for output that resembles
+a known waveform, weighted by :math:`P`.
+
+ReciPSIICOS has one free parameter, the projection rank. In the panel
+:math:`K^*` is chosen once by the 45-degree criterion of Kuznetsova et al., and
+it is 84 out of :math:`q^2 = 5625`.
+
+The rank has to be chosen in the space in which it is used, and this is easy to
+get wrong. The selection curve and the filter both first reduce the 203 channels
+to :math:`q` virtual sensors by a truncated SVD of the whitened lead field, so
+anything that changes the whitener changes :math:`q`. A rank chosen in one
+:math:`q^2` and used in another no longer means what it should. The panel was
+built wrongly twice in this way. When the rank was selected from the forward
+model alone, without a noise covariance, it was chosen at :math:`q = 49` and used
+at :math:`q = 78`. When it was selected from a scene that lacked the finer
+forward used for the true sources in the rest of the grid, the interference was
+projected through a different lead field, and the rank was chosen at
+:math:`q = 78` and used at :math:`q = 75`. The result was 168 where the criterion
+gave 84, a projector of twice the intended rank. The sizes table now reports the
+rank and its :math:`q` together, because neither number means anything alone.
+
+.. raw:: html
+
+   <div id="advance-beamlab-panel" class="cp-root"></div>
+   <link rel="stylesheet" href="_static/constraint_panel.css?v=9">
+   <script src="_static/constraint_panel_data.js?v=5"></script>
+   <script src="_static/constraint_panel.js?v=9"></script>
+
+
+The controls
+------------
+
+:guilabel:`Sources` selects the scene, and the options come in three groups.
+
+The geometry group is the abstract case, in which the separation is set
+directly. One source is the control to start from, since there is nothing to
+cancel and every method should keep its amplitude. Two sources at 2 cm and at
+6 cm cover the range in which cancellation matters. Three sources are the case in
+which a two-source constraint is no longer enough.
+
+The bilateral group places the same structure in both hemispheres: hippocampus,
+amygdala, thalamus, auditory, visual and motor cortex, and lateral prefrontal
+cortex.
+
+The circuits group is closest to real questions. Each option is a pair within
+one hemisphere that is studied in computational psychiatry and clinical
+neurophysiology. They are hippocampus to medial prefrontal cortex (theta
+coupling in memory and anxiety), amygdala to ventromedial prefrontal cortex
+(emotion regulation), thalamus to motor cortex (thalamocortical drive, spindles
+and Parkinsonian beta), lateral prefrontal to superior parietal cortex (the
+frontoparietal executive network), anterior cingulate to insula (the salience
+network), and medial prefrontal cortex to precuneus (the core of the default
+mode network). Setting the correlation for one of these pairs asks the question
+that a coupling analysis asks, and the constraint table then shows what the
+beamformer does to the answer.
+
+Cortical targets are the grid points nearest to the centroid of the matching
+parcellation label, and the build checks that each one lies inside the label it
+is named after. Subcortical targets come from the segmentation.
+
+The hippocampus is not part of a cortical surface, so the source space here is
+mixed. It consists of the surface and of discrete sources, 3 mm apart, inside the
+subcortical labels of the subject's ``aseg``. The volume grid is decimated five
+to one for the scan, which leaves 30 points in each hippocampus, 15 and 13 in the
+amygdalae and 59 and 64 in the thalami, or 211 subcortical points against 586
+cortical ones. These structures can therefore be searched directly and are not
+represented by nearby cortex. They are decimated much less than the surface
+because they are small.
+
+This involves a modelling choice. A volume source has no surface normal, so a
+fixed-orientation forward cannot be built from one directly. Each subcortical
+source is given the short principal axis of its structure as its orientation,
+which for the hippocampus approximates the somato-dendritic axis of its pyramidal
+cells. This is a simplification, and a study of the hippocampus would need a
+better justified choice.
+
+:guilabel:`Template ABMC seeks` appears only when ABMC is selected, since no other method
+uses a template, and it is the setting with the largest effect on ABMC. ABMC
+does not search for power. It is drawn to the location whose output best matches
+a given waveform at the best lag, so the choice of waveform is a scientific
+decision, and to localise hippocampal theta it is given theta. The control offers
+three templates. The first is the target's own time course, which no experiment
+has and which shows what a perfect template would achieve. The second is an
+independent signal from the same band, the realistic best case and what
+searching for theta means in practice. The third is a signal from a different
+band, which shows the cost of a wrong choice. In an analysis the template is an
+argument of :func:`~advance_beamlab.make_abmc`, and it can be a spike marked by
+an expert, an averaged response, or a band-limited signal for the rhythm of
+interest.
+
+When the template is changed, watch the localiser map and not the constraint
+table. At the panel's :math:`P` of 0.03 the template changes the weights very
+little, as intended, since it is a weak influence and not a second
+distortionless constraint, so the delivered amplitude hardly changes. The map is
+different, because the map is the template match. For hippocampal theta, a
+same-band template gives a map that correlates at 0.66 with the map obtained
+with the target's own waveform, and a wrong-band template gives a correlation of
+-0.05. The peak often survives a poor template, and what is mainly lost is the
+rest of the map.
+
+The burst activity shows a further limit. For a rhythm, the band is most of the
+information a template needs. For spike-like activity it is not. An independent
+burst train from the same generator has the same shape but the wrong timing, and
+the lag search of ABMC can only align a template whose events are present in the
+data. The match in morphology matters more than the match in class.
+
+:guilabel:`Activity` switches between theta, alpha and beta rhythms and a train of short
+bursts. The rhythms are band-limited random processes and not modulated
+sinusoids, because a pure tone does not look like a recorded rhythm and would
+make the traces look like textbook figures. The bursts are the case for which
+ABMC was designed, since its extra term rewards output that matches a known
+waveform, and the four methods are worth comparing there.
+
+:guilabel:`Head model` switches between the two settings described below. Its effect is
+clearest when it is changed with LCMV and then with MCMV selected.
+
+:guilabel:`Covariance window` appears only for the recorded data and sets the interval
+over which the data covariance is estimated. It shows most simply that a
+beamformer depends on the data it is given as well as on its formula. The same
+recording and the same method give different filters, and different distances
+to the fitted dipoles, for different windows. Every recorded value quoted on
+this page is for the narrow 80-130 ms response window. The wider 50-200 ms window
+includes more of the evoked response and also more ongoing activity.
+
+:guilabel:`Trials averaged` is the signal-to-noise axis, expressed as the quantity an
+experimenter controls. A single trial of an evoked MEG response has a sensor SNR
+well below one. The panel takes 0.2 as the single-trial value, and averaging
+:math:`N` trials improves it by :math:`\sqrt{N}`, so the two settings are 0.20
+and 2.0. The simulation keeps the record length fixed at 2000 samples and changes
+only this ratio, so a one-trial filter here lacks signal-to-noise and not samples
+from which to estimate the covariance. In the recorded data the situation is the
+reverse, and the covariance is estimated from the epochs being averaged.
+
+This control moves two quantities in opposite directions. Averaging always
+improves localisation. The median error over the correlated scenes, pooled over
+all methods and templates in the panel, falls from 15.6 mm to 0 mm with a matched
+model and from 20.4 mm to 9.0 mm with a realistic one. Averaging also makes the
+cancellation of LCMV worse. At :math:`r = 0.99` its delivered amplitude falls
+from 0.48 at one trial to 0.03 at a hundred. Cancellation is a property of the
+clean covariance, and at one trial the noise is too large for the filter to
+adapt sharply enough to cancel. Averaging removes the noise that had been
+protecting the source by chance. More data therefore give a better answer about
+where the source is and a worse answer about its amplitude, unless the
+constraint is fixed.
+
+The correlation is exact for any number of sources. Two sinusoids can be given
+any correlation by a phase shift, but three cannot. The simulation therefore
+mixes one shared factor and one private factor for each source, orthonormalised
+first, in proportions :math:`\sqrt{r}` and :math:`\sqrt{1-r}`, and every pair then
+correlates at exactly :math:`r` for any rhythm or number of sources. The
+orthonormalisation is what makes the correlation exact. Without it the private
+factors share some variance, and the correlation obtained is higher than
+:math:`r`.
+
+Limitations of the simulation
+-----------------------------
+
+Two properties of the simulation determine how far its numbers can be trusted.
+
+The first is that the interference comes mostly from the brain and not from
+sensor noise. Three hundred sources spread over the brain carry 1/f activity,
+which makes up three quarters of the interference power, and white sensor noise
+makes up the remaining quarter. This is why the sensor traces look like resting
+MEG and not like a clean simulation.
+
+How much this changes the results depends on the amount of data. The comparison
+below is for one scene and not the whole grid, because the panel does not store a
+version without background activity. It uses a realistic head model, a
+correlated pair 6 cm apart at :math:`r = 0.9`, and alpha activity. Without the
+background, the delivered amplitude of LCMV at a hundred trials changes little,
+0.19 against 0.16, because with that much averaging the filter is shaped by the
+sources and not by the interference. At a single trial it changes a great deal
+and changes sign, 0.16 without the background against -0.06 with it. Structured
+interference from the brain is the harder problem, and it is hardest in the
+single-trial range where much real work is done.
+
+The second is the :guilabel:`Head model` control, which decides whether the sources lie
+at points the beamformer scans. Two settings are offered because no single
+setting can show everything.
+
+With :guilabel:`matched` selected, the sources lie exactly on scanned points and the data
+are generated with the same lead field that is inverted. This is an inverse
+crime, and its sign is clear. LCMV and MCMV localise every single-source matched
+scene with an error of exactly 0 mm at both signal-to-noise settings. With two or
+more sources this no longer holds, because interference can move the peak of a
+localiser away from the node the filter was built on: over the 816 matched source
+placements LCMV misses in 217 and MCMV in 316, by up to 114 mm. These zeros are a
+property of the simulation and say nothing about the accuracy of any method.
+
+ABMC also reaches zero error only when it is given the target's own waveform. Its
+localiser scores the template match and not power, so an exact head model is not
+enough. With an independent signal from the same band, the panel's realistic best
+case, it misses the source in nine of the twenty-four single-source
+configurations, by up to 35 mm, and eight of these are at one trial. With the perfect
+template the filter is no better, but the localiser has nothing left to get
+wrong.
+
+ReciPSIICOS also misses, for a different reason. It misses the same single
+sources by up to 15 mm because it does not localise on the covariance it is
+given. It projects that covariance first, and the projection moves the peak even
+when the model is exact. A method that modifies the covariance does not benefit
+from the inverse crime.
+
+The matched setting is the only clean view of what the constraint does with
+everything else exact. At :math:`r = 0.99` and a hundred trials LCMV delivers
+0.03 of the source amplitude, MCMV 1.00, ReciPSIICOS 0.95 and ABMC 1.02. This
+difference is the main result of the page. It should be read as a difference and
+not as a ratio, because the delivered amplitude of LCMV passes through zero and
+changes sign under strong cancellation, so dividing by it has no meaning.
+
+With :guilabel:`realistic` selected, the sources are taken from the full 9248-point
+forward while the beamformer still scans the decimated 797-point grid, so they
+lie a few millimetres from any location a method can report. The localisation
+error is then what a localiser produces in practice. No configuration in the
+grid has zero error, the median is 11.9 mm, and the tail extends beyond 120 mm
+where the methods fail.
+
+The cost of this mismatch is a result in its own right and not a limitation of
+the panel. Under a mismatched model, a beamformer aimed at a slightly wrong
+location does not pass a weakened copy of the source but nulls it, and at a
+hundred trials this costs more amplitude than the whole cancellation effect the
+constraint was meant to prevent. At :math:`r = 0.99` MCMV falls from 1.00 to
+0.05, which is hardly different from the 0.02 of LCMV. The joint constraint is
+useful only when the head model and the coregistration are accurate enough.
+
+The methods do not all fail in the same way. ReciPSIICOS keeps 0.81 and ABMC 0.57
+under the model error that takes MCMV from 1.00 to 0.05. Neither is told where
+the sources are, since one modifies the covariance and the other matches a
+waveform, so neither writes an equation at a location that turns out to be
+wrong. A wrong location harms the methods that depend on the location.
+
+The two head models should be read together. The matched model shows what the
+constraint of MCMV is worth: at :math:`r = 0.99` and a hundred trials it delivers
+1.00 of the amplitude where LCMV delivers 0.03. The realistic model
+shows that this gain is only obtained with accurate coregistration, and that a
+method that never names a location keeps more of its performance.
+
+The background activity is the same in both settings, so switching between them
+changes only the placement of the sources. Even so, the realistic errors are a
+lower bound, because the head model is still exact, the coregistration is still
+perfect and the noise is still stationary.
+
+The four methods on a recorded dataset
+--------------------------------------
+
+Everything above is simulated, which is why it can be checked against a ground
+truth. The :guilabel:`Dataset` control switches to the MNE ``sample`` dataset, with the
+same 203 gradiometers and the same subject, and runs the same four filters on
+data recorded from a person.
+
+The bilateral auditory N100 is the reason for including these data. The left and
+right auditory cortices respond together to a binaural click, so they form a
+correlated pair of the kind this page is about, and here the correlation is
+measured rather than set, at :math:`r = 0.87` through the joint filter. With
+separate LCMV traces for each source the same pair appears uncorrelated, through
+the filter whose cancellation the correlation is supposed to explain. This is a
+reason to distrust a correlation estimated with a filter that cancels.
+
+Averaged over all epochs, the recording shows the effect at full strength. The
+off-diagonal of LCMV reaches :math:`-1.03` and it delivers 0.56 of the amplitude.
+MCMV holds the table at zero and delivers 1.00. ReciPSIICOS and ABMC also keep
+the off-diagonal small, at :math:`+0.04` and :math:`+0.02`. None of this was
+tuned. The preprocessing is that of the published MNE example, run through the
+same code as the simulation.
+
+The localiser peaks are less clear, and the panel prints both peaks for that
+reason. Each map is read at its two highest points, and each point is given as
+its distance to the nearer of the two fitted dipoles. The distances are 16 and
+15 mm for LCMV, 6 and 15 mm for MCMV, 110 and 10 mm for ReciPSIICOS and 20 and
+6 mm for ABMC. If only the smaller distance of each pair is quoted, three of the
+four methods appear to have found the recorded pair, but both distances together
+give a weaker result. Only ABMC places a peak near each dipole. The two highest
+points of LCMV are 5 mm apart in the left hemisphere, and those of MCMV are 12 mm
+apart in the same region, so neither finds the right auditory source. The
+highest point of ReciPSIICOS is 11 cm from either dipole. The sweep at the foot
+of the panel therefore plots the larger of the two distances for each method.
+Taking the minimum over both the peaks and the dipoles would score each method on
+its best pairing and ignore the other peak.
+
+There is no ground truth for these data. Three of the panel's read-outs need one
+and are therefore not shown: the localisation error, the known waveform next to
+the recovered one, and the head-model switch. What remains are the read-outs that
+do not need a truth. The constraint table is the response of the filters to the
+lead fields of the constrained locations, so it is exact on any data. In place of
+the error, the panel reports the distance to an independent dipole fit, with two
+dipoles fitted in sequence (the second to the residual of the first) and their
+goodness of fit shown beside them. The dipole fit is a different method with
+different assumptions, so the distance shows how far two estimates disagree and
+not which one is wrong, and the rings on the cortex are a reference and not a
+ground truth.
+
+Three details of the computation were wrong in earlier versions.
+
+The locations are chosen at full resolution and the scan grid is decimated only
+afterwards. The simulated half scans a 797-point grid, and on that grid the right
+auditory peak of this recording falls in parietal cortex. The pair is then no
+longer correlated and the off-diagonal of LCMV is :math:`+0.03`, so the effect
+disappears. Choosing the pair on the full 7498-vertex surface and then
+decimating the scan grid around it changes nothing in the constraint table,
+which is identical to three decimals from 7498 sources down to 627. LCMV, MCMV
+and ABMC each build a filter from one lead field and the covariance, and the rest
+of the grid does not enter. Only ReciPSIICOS uses the whole grid, and it is the
+reason the grid is decimated at all, since its projector needs a factorisation
+over every scan point. This takes 0.6 s with 954 sources and more than five
+minutes with 7498.
+
+The preprocessing is exactly that of the published example. A shorter baseline
+and amplitude-based rejection seemed harmless, but they moved the
+right-hemisphere peak to a different vertex, and the off-diagonal of LCMV fell
+from :math:`-1.03` to :math:`-0.15`. The cancellation depends on the pair that is
+selected, so the analysis that selects it has to be one whose result is already
+published.
+
+One noise covariance is pooled over all epochs of the session and is not
+estimated for each scene. This is the better estimate and standard practice. It
+also allows a single ReciPSIICOS rank to be used, because the covariance sets the
+whitener, the whitener sets :math:`q`, and the rank is taken from :math:`q^2`.
+With a separate estimate for each scene every scene would have its own :math:`q`,
+and a precomputed rank would mean something different in each.
+
+On the recorded data the :guilabel:`Trials averaged` control averages that number of real
+epochs. With LCMV selected, the off-diagonal is :math:`-0.52` at one trial and the
+filter delivers 0.82. At 145 trials the off-diagonal has reached :math:`-1.03`
+and the delivered amplitude has fallen to 0.56. As in the simulation, more data
+make the cancellation worse, but for a different reason. The covariance is
+estimated from the epochs being averaged, so at one trial the filter uses a
+covariance from a single epoch and cannot adapt, because it has too little
+information to adapt to. Adding epochs improves the estimate, and a filter that
+can see the correlation can cancel it. In the simulation the covariance is not
+the limit and it is the noise level that falls, so the two halves reach the same
+result by different routes.
+
+The visual conditions are included as a control, and they behave differently.
+The off-diagonal of LCMV is positive there, at about :math:`+0.47`, so the
+neighbouring source is added and not subtracted. This is the same lack of
+control of the off-diagonal, in the opposite direction.
+
+The direction is set by the sign of the correlation between the two sources and
+not by their distance. A filter that minimises output power subtracts a
+neighbour whose activity follows the target and adds one whose activity opposes
+it. Measured on the panel's reconstructions in the 80-130 ms window, with the
+full averages of 145 and 143 trials, the auditory pair correlates at
+:math:`+0.87` with an off-diagonal of :math:`-1.03`, and the visual pair at
+:math:`-0.95` with an off-diagonal of :math:`+0.47`. The fitted dipoles are
+3.2 cm apart for the visual pair and 10.9 cm for the auditory pair, so distance
+does not explain the change of sign.
+
+How the panel is computed
+-------------------------
+
+Every configuration was computed in advance by
+``tools/build_constraint_panel.py``, which calls
+:func:`~advance_beamlab.constraint_demo` for each one. The page only draws the
+results, because the documentation is a static site with no Python behind it.
+The four methods in a scene receive byte-identical simulated data, and the build
+checks this.
+
+The constraint table is measured and not read from the stored weights. Each
+entry is obtained by passing a scene that contains only source :math:`j` through
+the finished filter and reading the output of filter :math:`i`, which is
+:math:`\mathbf{w}_i^{\mathsf T}\mathbf{g}_j` by definition. The methods store
+their weights in different spaces, so the stored arrays cannot be compared, but
+the outputs of the public apply functions can. ABMC is the exception, because the
+package has no ``apply_abmc``. Its row is read from the sensor-space weights
+returned in ``ABMCResult``, which are already in the space needed.
+
+Colour has one meaning throughout. The colour of a method always marks that
+method's estimate: the crosses on the cortex, the reconstructed trace and its
+line in the sweep. Grey always marks the reference against which the estimates
+are judged. On the simulated half these are the rings at the simulated sources
+and the true waveforms, and on the recorded half the fitted dipoles, since there
+is no ground truth there and a dipole fit is the closest substitute. Sources are
+distinguished by row and label and not by colour, which would otherwise clash.
+
+The localiser map is normalised to its own range and then compressed by a cube
+root. This took two attempts. The first was to colour by rank, because the four
+methods produce value distributions that no common scale can show together, but
+a rank map is a uniform ramp whatever the underlying shape, and all four looked
+the same. The fraction of the grid above half the display maximum was 0.500 for
+every method. Normalising without compression goes too far the other way and
+leaves two bright spots on an empty brain. The cube root lies between the two
+and separates the methods. Over the whole grid the same fraction is now 10.9 per
+cent for LCMV, 7.2 for MCMV and 16.1 for ReciPSIICOS.
+
+For ABMC the fraction has to be given for each template. Its map covers 34.8 per
+cent of the grid with the target's own waveform, 87.1 with an independent signal
+from the same band, and 96.3 with a signal from a different band. The perfect
+template is what makes the ABMC map look sharp. With a template that an
+experiment can supply the map is much more diffuse. This is the cost of a
+localiser that scores template match and not power.
+
+The markers at the simulated sources are drawn as open rings for a similar
+reason, since a filled marker on a peak would hide what is being checked. They
+are drawn at the true source positions. Under the realistic head model these are
+not grid points, so a ring will not usually lie under a cross even when the
+method is right. Under the matched model they are grid points, and the two
+coincide exactly when the method has found the source.
+
+The sensor panel shows a field map beside the traces. The traces show all 203
+gradiometers over 2.5 s. Drag to move through channels and time, scroll to zoom,
+or use the sliders. The topography shows where on the helmet the signal lies, and
+how little this pattern changes when the sources are moved by a few centimetres.
+Both refer to the same time point, the peak of the global field power over the
+whole trace, which is chosen once when the panel is built and is marked by the
+vertical line on the traces. It does not follow the zoom, so after scrolling or
+zooming away from that time point the map shows a moment that is no longer on
+screen, and the vertical line shows where it was. The map is interpolated in the
+browser from the sensor positions of the array. It is drawn with contour lines,
+because a smooth colour wash makes gradients hard to read, and with a diverging
+colour scale, because the field has a sign.
+
+The recording is rebuilt in the browser and not stored. It is exactly
+:math:`\mathbf{G}\mathbf{s} + \sigma\boldsymbol{\varepsilon}`, and the simulation
+draws :math:`\boldsymbol{\varepsilon}` from a generator seeded independently of
+the waveforms, so every scene shares one realisation of the interference and
+differs only in :math:`\sigma`. Storing this field once together with the lead
+field columns takes a few hundred kilobytes, whereas storing 203 channels for
+every scene would take megabytes of noise, which does not compress. It also makes
+the comparisons paired, since changing the rhythm or the correlation changes the
+signal and nothing else.
+
+The true and recovered waveforms are drawn on one common scale for each scene, so
+a reconstruction that lost half of its amplitude looks as if it did. Normalising
+each trace to its own peak would make every method look equally good.
+
+The :guilabel:`amplitude delivered` read-out describes what the filter does to the
+amplitude of the source. It is the gain at each source, weighted by how much of
+this source's waveform that source carries, which for a pair is
+:math:`\mathbf{w}_i^{\mathsf T}\mathbf{g}_i + r\,\mathbf{w}_i^{\mathsf T}\mathbf{g}_j`.
+It contains no noise, so it describes the filter and not how well one short
+recording measures it.
+
+The :math:`\mathbf{g}` here are the lead fields of the sources as simulated, not
+those of the nodes at which the filter was constrained, and under the realistic
+head model these are different points. The read-out therefore cannot be
+recomputed from the constraint table shown above it, which is the response at
+the constrained nodes and has its diagonal fixed at one by construction. The
+difference between the two is the cost of a mismatched head model. Measured at
+its scan node, LCMV can appear to deliver the full amplitude of a source whose
+reconstruction contains about seven per cent of it. With a matched model the two
+coincide.
+
+Two other definitions were tried and rejected. The figures below are for one
+scene and not for the grid, since neither rejected measure is stored in the
+panel. The scene is a correlated pair 6 cm apart at :math:`r = 0.9`, with alpha
+activity and one averaged trial.
+
+The ratio of the output amplitude to the true amplitude does not measure
+recovery. The output is the source plus the interference that passes the filter,
+so on that scene the ratio is 5.63 for LCMV and 5.79 for MCMV. These differ by
+three per cent, while the filters deliver -0.13 and 1.00. A measure that cannot
+distinguish filters of opposite sign, or a factor of seven, is measuring the
+noise. Regressing the output on the true waveform behaves much better and agrees
+with the delivered amplitude in expectation, but it is still estimated from one
+short, noisy recording. On the same scene it gives 0.23 where the filter delivers
+-0.13, which is the right size with the wrong sign.
+
+A value below 100 per cent indicates cancellation, and a value above 100 per cent
+indicates leakage, where a positive off-diagonal adds a correlated neighbour
+instead of subtracting it. Leakage is the less common case, in 7.0 per cent of
+configurations for LCMV, 8.9 for MCMV, 31.7 for ABMC and 32.7 for ReciPSIICOS.
+Whether averaging makes it more or less common depends on the head model, so the
+two models are reported separately. With a realistic model every method leaks
+less as the data improve. LCMV leaks in 26.5 per cent of its single-trial
+configurations and in none of its hundred-trial ones, MCMV in 35.5 per cent and
+none, and ReciPSIICOS in 43.4 and 36.5 per cent. A filter with too little
+signal-to-noise to adapt approaches a non-adaptive filter with poor spatial
+selectivity, while a filter with enough signal-to-noise adapts sharply enough to
+null a source it is aimed slightly away from, which takes the amplitude below one
+and not above it. With a matched model there is much less leakage and the
+direction is not the same for all methods. LCMV falls from 1.5 per cent to none
+and ReciPSIICOS from 28.9 to 22.1, MCMV never leaks, and only ABMC rises, from
+18.7 to 49.0. Most of these ABMC cases exceed one by very little. Their median
+delivered amplitude is 1.02, five in six stay below 1.05, and the largest is
+1.24. In a small fraction of configurations the delivered amplitude is negative,
+which means that the filter returns an inverted copy of the source. A magnitude
+would hide this. It happens most often for LCMV, in 1.3 per cent of
+configurations, and never for MCMV, whose constraint prevents it. The read-out
+next to the constraint table therefore keeps the sign.
+
+MCMV delivers exactly 1.000 in every matched configuration, at every correlation
+and signal-to-noise ratio, because its constraint fixes the whole table and not
+one entry. With the realistic head model this no longer holds. At
+:math:`r = 0.99` the median is 0.85 at one trial and 0.05 at a hundred, because
+the table it fixes is the table at the wrong locations.
+
+The last panel sweeps the whole correlation axis at the current settings for all
+four methods, and plots the recovered amplitude and the localisation error with a
+marker at the slider position. The sliders show one point, and the chart shows
+the curve on which these points lie, which is a fairer basis for judging a
+method than any single setting. The chart shows the first source only, and its
+amplitude axis starts at zero, so where the delivered amplitude of LCMV becomes
+negative the curve runs along the axis instead of crossing it. The sign can be
+read from the read-out beside the constraint table.
+
+The same views can be produced from Python, with your own forward model and
+without the precomputed grid. :func:`~advance_beamlab.constraint_explorer` opens
+them in a Matplotlib window with live sliders, and
+:func:`~advance_beamlab.constraint_demo` returns one scene as plain arrays.
